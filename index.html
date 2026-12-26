@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s+yHsBoofjCSOxOuwdQ+YHNAkuT7jMef+zJAH1oAiso='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j7O+mdM/xotJMnWsKj/+KLGZRG9FNamhLgmkLELEpVA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hush v5.3</title>
+<title>Hush v5.4</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -48,6 +48,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cur{padding:2px 6px 0}.cur label{display:flex;justify-content:space-between}.cur input{display:block;width:100%;height:40px;margin:0;accent-color:var(--astre2)}.duo{display:flex;align-items:center;justify-content:space-between;padding:0 1px 0 6px}
 @media (min-width:700px){#galet{left:calc(32px + var(--sg));right:auto;width:384px;margin:0;bottom:calc(max(var(--sb),20px) + 12px)}#corps{max-height:calc(var(--haut,100vh) - max(var(--sb),20px) - var(--sh) - 124px)}#nom{left:calc(44px + var(--sg));top:calc(max(var(--sh),24px) + 18px);font-size:40px}#tm{right:calc(44px + var(--sd));top:calc(max(var(--sh),24px) + 26px);font-size:28px}}
 @media (min-width:700px) and (max-height:520px){#nom{top:22px;font-size:33px}#tm{top:27px;font-size:24px}#galet{bottom:max(var(--sb),14px);left:auto;right:calc(20px + var(--sd))}#corps{max-height:calc(var(--haut,100vh) - max(var(--sb),14px) - 94px)}}
+
+@media (orientation:landscape) and (max-height:520px){#nom{top:22px}#tm{top:27px;transition:color .6s,opacity .4s}body:has(#galet.ouvert) #tm{opacity:0}
+#galet{left:auto;right:calc(20px + var(--sd));bottom:max(var(--sb),12px);margin:0;width:384px;max-width:none;border-radius:36px;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.25,1),visibility .4s,width .5s cubic-bezier(.25,.8,.25,1),background-color .6s,color .6s}
+#galet.ouvert{width:min(484px,calc(100vw - 180px - var(--sg) - var(--sd)))}#corps{max-height:calc(var(--haut,100vh) - max(var(--sb),12px) - 88px);border-radius:36px 36px 0 0}
+#onglets{padding:4px 20px 0}#ligne{padding:7px 10px 9px}#vue{padding:2px 20px 2px}.mot{min-height:40px}
+#vue[data-o=ciel],#vue[data-o=minuteur]{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:22px;align-items:center}
+[data-o=ciel] .val{grid-area:1/1}[data-o=ciel] .arc{grid-area:2/1}[data-o=ciel] .cote{grid-area:1/2/3/3;align-self:center}[data-o=ciel] .mots{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0;justify-items:start}[data-o=ciel] .mots .loin{margin:0}
+[data-o=minuteur] .val{grid-area:1/2;display:block;align-self:end;padding:0}[data-o=minuteur] .val span{display:block;padding:2px 0 0;min-height:24px}[data-o=minuteur] .arc{grid-area:1/1/3/2}[data-o=minuteur] .aide{grid-area:2/2;align-self:start;text-align:left;padding:4px 0}
+.lieux{gap:14px 12px;padding:10px 0 8px}.lieux button{flex-direction:row;gap:10px;text-align:left}.lieux .vg{width:62px;flex:none;margin:0}
+.bulles{height:162px}[data-o=son] .aide{padding:0}
+.cur{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.cur label{grid-row:1}.cur input{grid-row:2;height:34px}}
 @media (prefers-reduced-motion:reduce){#nom i,#vue.neuf{animation:none}#c,#galet,#galet.vu,#corps,.ouvert #corps,.bulles button,.bulles button::before{transition-duration:.01s}}
 </style>
 </head>
@@ -57,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="ligne"><button id="titre" aria-expanded="false" aria-controls="corps"><img class="vg" data-vg="" alt=""><span><b></b><small></small></span></button><button id="jeu"><svg viewBox="0 0 60 60" width="60" height="60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.4" opacity=".2"/><circle id="reste" cx="30" cy="30" r="27" stroke-width="2.6" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 30 30)"/><path class="p1" d="M25.5 22.5v15M34.5 22.5v15" stroke-width="3.4"/><path class="p2" d="M26 21.5v17l13.5-8.5z" fill="currentColor" stroke-width="2.5"/></svg></button></div></section>
 <script>
 const $=i=>document.getElementById(i),S={lieu:'lande',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true};
-const VERSION = '5.3',KEY='hush.v1';
+const VERSION = '5.4',KEY='hush.v1';
 const OPT={lieu:['Lieu',{lande:'Lande écossaise',bretagne:'Côte bretonne',landes:'Côte landaise',ferret:'Cap Ferret',toscane:'Toscane',ubud:'Ubud, Bali'}],se:['Saison',{printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'}],wx:['Météo',{clair:'Clair',brume:'Brume',pluie:'Pluie'}],av:['Premier plan',{rive:'Végétation',eau:'Aucun'}]};
 const SD={printemps:115,ete:200,automne:298,hiver:20};
 /* Soleil de Rouen, ramené aux heures de la palette */
@@ -540,6 +551,8 @@ const demander=()=>{if(!prevu)prevu=requestAnimationFrame(fit)};
 /* installée sur l'iPhone en portrait, l'application reçoit une hauteur amputée de la zone de l'encoche : on reprend alors celle de l'écran */
 function hauteur(){const p=innerHeight>=innerWidth,a=screen.width,b=screen.height,l=p?Math.min(a,b):Math.max(a,b),e=p?Math.max(a,b):Math.min(a,b),haut=$('tm').offsetTop-19,manque=e-innerHeight,plein=navigator.standalone===true&&Math.abs(innerWidth-l)<2&&manque>0&&manque<=haut+4;document.documentElement.style.setProperty('--haut',(plein?e:innerHeight)+'px');if(scrollY)scrollTo(0,0)}
 for(const n of['resize','orientationchange','pageshow'])addEventListener(n,hauteur);
+/* l'iPhone tourne : la pierre ouverte reprend la bonne disposition */
+matchMedia('(orientation:landscape) and (max-height:520px)').addEventListener('change',()=>{if(ouvert()){hauteur();rendre()}});
 let vite=false;function fit(){prevu=0;const d=$('dev'),w=d.clientWidth,h=d.clientHeight;if(!w||!h)return;W=w;H=h;D=Math.min(2,devicePixelRatio||1,Math.sqrt((vite?38e4:plaf)/(w*h)));$('c').width=Math.round(W*D);$('c').height=Math.round(H*D);paint()}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,NOMS=OPT.lieu[1],LX=Object.keys(NOMS),galet=$('galet'),corps=$('corps'),vue=$('vue');
 /* couleurs de l'interface, tirées du ciel du moment */
@@ -573,19 +586,19 @@ const mots=(k,o)=>Object.entries(o).map(([v,n])=>`<button class="mot" data-k="${
 let onglet='ciel',prise=null;
 const VUES={
 ciel(){const o=sun(S.day),nuit=S.hour<o.up||S.hour>o.down;let d='';for(let h=0;h<=24;h+=.25)d+=(h?'L':'M')+xh(h).toFixed(1)+' '+ys(h,o).toFixed(1);
- return `<div class="val"><output>${hm(S.hour)}</output><button class="mot" data-a="reel" aria-pressed="${S.rh&&S.rd}">Maintenant</button></div><svg class="arc" data-arc="heure" viewBox="0 0 318 134" fill="none" tabindex="0" role="slider" aria-label="Heure du paysage" aria-valuemin="0" aria-valuemax="24" aria-valuenow="${S.hour.toFixed(1)}" aria-valuetext="${hm(S.hour)}"><path d="M4 ${ys(o.up,o).toFixed(1)}H314" stroke="currentColor" stroke-width="1.3" opacity=".26" stroke-linecap="round"/><path d="${d}" stroke="currentColor" stroke-width="2.2" opacity=".42" stroke-linecap="round" stroke-dasharray=".1 7"/>${astre(xh(S.hour),ys(S.hour,o),nuit)}</svg><div class="mots">${mots('se',OPT.se[1])}</div><div class="mots serre">${mots('wx',OPT.wx[1])}<button class="mot loin" data-a="reglages">Réglages</button></div>`},
-lieu:()=>`<div class="lieux">${LX.map(l=>`<button data-l="${l}" aria-pressed="${l===S.lieu}"><img class="vg" data-vg="${l}" alt="">${NOMS[l].replace(', Bali','')}</button>`).join('')}</div>`,
+ return `<div class="val"><output>${hm(S.hour)}</output><button class="mot" data-a="reel" aria-pressed="${S.rh&&S.rd}">Maintenant</button></div><svg class="arc" data-arc="heure" viewBox="0 0 318 134" fill="none" tabindex="0" role="slider" aria-label="Heure du paysage" aria-valuemin="0" aria-valuemax="24" aria-valuenow="${S.hour.toFixed(1)}" aria-valuetext="${hm(S.hour)}"><path d="M4 ${ys(o.up,o).toFixed(1)}H314" stroke="currentColor" stroke-width="1.3" opacity=".26" stroke-linecap="round"/><path d="${d}" stroke="currentColor" stroke-width="2.2" opacity=".42" stroke-linecap="round" stroke-dasharray=".1 7"/>${astre(xh(S.hour),ys(S.hour,o),nuit)}</svg><div class="cote"><div class="mots">${mots('se',OPT.se[1])}</div><div class="mots serre">${mots('wx',OPT.wx[1])}<button class="mot loin" data-a="reglages">Réglages</button></div></div>`},
+lieu:()=>`<div class="lieux">${LX.map(l=>`<button data-l="${l}" aria-pressed="${l===S.lieu}"><img class="vg" data-vg="${l}" alt=""><span>${NOMS[l].replace(', Bali','')}</span></button>`).join('')}</div>`,
 son:()=>`<div class="bulles">${SONS.map((s,i)=>`<button data-b="${i}" role="slider" aria-label="${s.n}" aria-valuemin="0" aria-valuemax="100"><span>${s.n}</span></button>`).join('')}</div><p class="aide">Sons à venir, ton dosage est gardé.</p>`,
 minuteur(){const a=Math.PI*(1-T.min/120),x=159+136*Math.cos(a),y=104-84*Math.sin(a);return `<div class="val"><output>${T.min?T.min+' min':'Sans fin'}</output><span>${!T.min?'':T.reste?'Reste '+mn()+' min':'Terminé'}</span></div><svg class="arc" data-arc="duree" viewBox="0 0 318 146" fill="none" tabindex="0" role="slider" aria-label="Durée" aria-valuemin="0" aria-valuemax="120" aria-valuenow="${T.min}" aria-valuetext="${T.min?T.min+' minutes':'Sans fin'}"><path d="M4 104H314" stroke="currentColor" stroke-width="1.3" opacity=".26" stroke-linecap="round"/><path d="M23 104A136 84 0 0 1 295 104" stroke="currentColor" stroke-width="2.2" opacity=".42" stroke-linecap="round" stroke-dasharray=".1 7"/>${T.min?`<path d="M23 104A136 84 0 0 1 ${x} ${y}" stroke="var(--astre2)" stroke-width="3" stroke-linecap="round"/>`:''}${astre(x,y,true)}<g opacity=".88"><text x="23" y="141" text-anchor="middle">0</text><text x="295" y="141" text-anchor="middle">2 h</text></g></svg><p class="aide">À la fin, le paysage s'apaise et s'arrête.</p>`},
 reglages:()=>`<div class="cur"><label for="mv">Mouvement <output id="om">${pc(S.mv)}</output></label><input id="mv" type="range" min="0" max="100" value="${S.mv}"><label for="rf">Reflet dans l'eau <output id="or">${pc(S.rf)}</output></label><input id="rf" type="range" min="0" max="100" value="${S.rf}"></div><div class="duo"><span>Premier plan</span><span>${mots('av',OPT.av[1])}</span></div>${navigator.wakeLock?`<div class="duo"><span>Garder l'écran allumé</span><button class="mot" data-a="eveil" aria-pressed="${S.ve}">${S.ve?refus?'Refusé par l’appareil':'Oui':'Non'}</button></div>`:''}<div class="duo"><button class="mot" style="margin-left:-5px" data-a="film" aria-pressed="${S.film}">Voir une journée</button><span style="padding-right:5px;opacity:.86">Hush v${VERSION}</span></div>`};
 const pc=v=>v?v+' %':'aucun';
 /* bulles : la taille est le volume ; elles se poussent pour ne pas se chevaucher */
-const ray=s=>27+s.v*33;
-function bulles(tenu){SONS.forEach(s=>{s.X=s.x;s.Y=s.y});const w=vue.clientWidth-36||320;for(let k=0;k<160;k++){for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){const a=SONS[i],b=SONS[j],dx=b.X-a.X||.1,dy=b.Y-a.Y||.1,d=Math.hypot(dx,dy),m=ray(a)+ray(b)+5-d;if(m>0){const u=m/d/2;a.X-=dx*u;a.Y-=dy*u;b.X+=dx*u;b.Y+=dy*u}}SONS.forEach(s=>{const r=ray(s);s.X=Math.max(r,Math.min(w-r,s.X));s.Y=Math.max(r,Math.min(262-r,s.Y))})}
+let ech=1;const ray=s=>(27+s.v*33)*ech;
+function bulles(tenu){const z=vue.querySelector('.bulles'),w=z.clientWidth||320,ht=z.clientHeight||262;ech=ht<220?.8:1;SONS.forEach(s=>{s.X=s.x*w/320;s.Y=s.y*ht/262});for(let k=0;k<160;k++){for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){const a=SONS[i],b=SONS[j],dx=b.X-a.X||.1,dy=b.Y-a.Y||.1,d=Math.hypot(dx,dy),m=ray(a)+ray(b)+5-d;if(m>0){const u=m/d/2;a.X-=dx*u;a.Y-=dy*u;b.X+=dx*u;b.Y+=dy*u}}SONS.forEach(s=>{const r=ray(s);s.X=Math.max(r,Math.min(w-r,s.X));s.Y=Math.max(r,Math.min(ht-r,s.Y))})}
  vue.querySelectorAll('[data-b]').forEach((b,i)=>{const s=SONS[i];b.style.transform=`translate(${s.X.toFixed(1)}px,${s.Y.toFixed(1)}px)`;b.style.setProperty('--e',(ray(s)/60).toFixed(3));b.classList.toggle('non',s.v<=.04);b.classList.toggle('tenu',i===tenu);b.setAttribute('aria-valuenow',Math.round(s.v*100));b.setAttribute('aria-valuetext',s.v>.04?Math.round(s.v*100)+' %':'éteint')})}
 /* redessine l'onglet ; au clavier seulement, le bouton choisi reste choisi */
 let clavier=false;addEventListener('keydown',()=>{clavier=true},true);addEventListener('pointerdown',()=>{clavier=false},true);
-function rendre(neuf){const a=document.activeElement,f=!neuf&&clavier&&vue.contains(a)&&['arc','v','l','a','b'].filter(k=>a.dataset[k]).map(k=>`[data-${k}="${a.dataset[k]}"]`)[0];vue.innerHTML=VUES[onglet]();vue.classList.toggle('neuf',!!neuf);if(neuf){vue.style.animation='none';vue.offsetWidth;vue.style.animation='';corps.scrollTop=0}const g=f&&vue.querySelector(f);if(g)g.focus({preventScroll:true});if(onglet==='son')bulles();poserVignettes();document.querySelectorAll('#onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.o===onglet));if(ouvert())corps.style.height=$('dedans').offsetHeight+'px'}
+function rendre(neuf){const a=document.activeElement,f=!neuf&&clavier&&vue.contains(a)&&['arc','v','l','a','b'].filter(k=>a.dataset[k]).map(k=>`[data-${k}="${a.dataset[k]}"]`)[0];vue.dataset.o=onglet;vue.innerHTML=VUES[onglet]();vue.classList.toggle('neuf',!!neuf);if(neuf){vue.style.animation='none';vue.offsetWidth;vue.style.animation='';corps.scrollTop=0}const g=f&&vue.querySelector(f);if(g)g.focus({preventScroll:true});if(onglet==='son')bulles();poserVignettes();document.querySelectorAll('#onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.o===onglet));if(ouvert())corps.style.height=$('dedans').offsetHeight+'px'}
 /* commandes : un toucher montre la pierre, elle s'efface seule au bout de 7 s */
 let repos=0;const vu=()=>galet.classList.contains('vu'),ouvert=()=>galet.classList.contains('ouvert');
 const cacher=()=>{if(galet.contains(document.activeElement))document.activeElement.blur();galet.classList.remove('vu')};
