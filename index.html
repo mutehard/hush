@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B8Z7EMysrQ2LYg+7xvzU71Dcvayzlq9/z2MVxnXEoTE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WH/Sp17e9Wr0CeBMsmjwM86FWqJymqgg1Xfs0oH/5Og='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hush v7.5</title>
+<title>Hush v7.8</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="ligne"><button id="titre" aria-expanded="false" aria-controls="corps"><img class="vg" data-vg="" alt=""><span><b></b><small></small></span></button><button id="jeu"><svg viewBox="0 0 60 60" width="60" height="60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.4" opacity=".2"/><circle id="reste" cx="30" cy="30" r="27" stroke-width="2.6" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 30 30)"/><path class="p1" d="M25.5 22.5v15M34.5 22.5v15" stroke-width="3.4"/><path class="p2" d="M26 21.5v17l13.5-8.5z" fill="currentColor" stroke-width="2.5"/></svg></button></div></section>
 <script>
 const $=i=>document.getElementById(i),S={lieu:'landes',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true};
-const VERSION = '7.5',KEY='hush.v1';
+const VERSION = '7.8',KEY='hush.v1';
 const OPT={lieu:['Lieu',{landes:'Côte landaise',lande:'Lande écossaise',bretagne:'Côte bretonne',ferret:'Cap Ferret',toscane:'Toscane',ubud:'Ubud, Bali',lac:'Lac au Canada'}],se:['Saison',{printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'}],wx:['Météo',{clair:'Clair',brume:'Brume',pluie:'Pluie',orage:'Orage',neige:'Neige',vent:'Vent',arc:'Arc-en-ciel'}],av:['Premier plan',{rive:'Végétation',eau:'Aucun'}]};
 const SD={printemps:115,ete:200,automne:298,hiver:20};
 /* Soleil de Rouen, ramené aux heures de la palette */
@@ -768,11 +768,15 @@ function mistLine(x){const g=x.createLinearGradient(0,hz-H*.012,0,hz+H*.03);g.ad
 const hm=h=>{const m=Math.round(h*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 /* Le dosage est gardé pour tous les lieux ; ici() dit si le son a un sens dans le lieu affiché : on n'entend que ce que l'on voit */
 const ici=s=>s.n==='Vagues'?!!MERS[S.lieu]:s.n==='Feu'?S.lieu==='lac':s.n==='Grillons'?S.lieu==='toscane':true;
-const SONS=[['Pluie',0,88,84],['Vagues',.6,204,62],['Vent',.3,266,148],['Feu',0,92,204],['Orage',0,186,206],['Grillons',.4,186,58]].map(([n,v,x,y])=>({n,v,x,y,X:x,Y:y}));
+const SONS=[['Pluie',0,88,84],['Vagues',.6,204,62],['Vent',.3,266,148],['Feu',.6,92,204],['Orage',0,186,206],['Grillons',.4,186,58]].map(([n,v,x,y])=>({n,v,x,y,X:x,Y:y}));
 /* Réglages gardés sur l'appareil, sous une clé propre à Hush : l'adresse est partagée avec d'autres applications */
 const GARDES=['lieu','hour','day','rh','rd','wx','av','mv','rf','ve'];
-const garder=()=>{try{localStorage.setItem(KEY,JSON.stringify({...Object.fromEntries(GARDES.map(k=>[k,S[k]])),sons:SONS.map(s=>+s.v.toFixed(2))}))}catch(e){}};
-const reprendre=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['lieu','wx','av'])if(typeof o[k]==='string'&&Object.hasOwn(OPT[k][1],o[k]))S[k]=o[k];for(const[k,a,b]of[['hour',0,24],['day',1,365],['mv',0,100],['rf',0,100]])if(typeof o[k]==='number'&&o[k]>=a&&o[k]<=b)S[k]=o[k];for(const k of['rh','rd','ve'])if(typeof o[k]==='boolean')S[k]=o[k];if(Array.isArray(o.sons))SONS.forEach((s,i)=>{const v=o.sons[i];if(typeof v==='number'&&v>=0&&v<=1)s.v=v})}catch(e){}};
+/* Dosage de départ des bulles pour chaque temps, dans l'ordre de SONS (Pluie, Vagues, Vent, Feu, Orage, Grillons).
+   Choisir un temps repart de ce dosage ; les bulles restent libres ensuite, et ce réglage tient jusqu'au prochain changement de temps. */
+const ACCORD={clair:[0,.6,.3,.6,0,.4],brume:[0,.45,.12,.6,0,.25],pluie:[.65,.5,.15,.45,0,0],orage:[.85,.75,.5,.4,.5,0],neige:[0,.4,.2,.6,0,0],vent:[0,.8,.75,.65,0,.15],arc:[.25,.55,.25,.55,0,.2]};
+const accorder=()=>SONS.forEach((s,i)=>s.v=ACCORD[S.wx][i]);
+const garder=()=>{try{localStorage.setItem(KEY,JSON.stringify({...Object.fromEntries(GARDES.map(k=>[k,S[k]])),temps:S.wx,sons:SONS.map(s=>+s.v.toFixed(2))}))}catch(e){}};
+const reprendre=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['lieu','wx','av'])if(typeof o[k]==='string'&&Object.hasOwn(OPT[k][1],o[k]))S[k]=o[k];for(const[k,a,b]of[['hour',0,24],['day',1,365],['mv',0,100],['rf',0,100]])if(typeof o[k]==='number'&&o[k]>=a&&o[k]<=b)S[k]=o[k];for(const k of['rh','rd','ve'])if(typeof o[k]==='boolean')S[k]=o[k];if(o.temps!==S.wx)accorder();else if(Array.isArray(o.sons))SONS.forEach((s,i)=>{const v=o.sons[i];if(typeof v==='number'&&v>=0&&v<=1)s.v=v})}catch(e){}};
 /* finesse : baisse d'un cran si l'appareil reste deux fois de suite sous 42 images par seconde */
 let plaf=24e5,vues=0,somme=0,lent=0;const mesurer=de=>{if(document.hidden||calcul||S.film||!S.mv||elan<1||vite||Date.now()-peint<1500){vues=somme=0;return}somme+=de;if(++vues<90)return;lent=somme/vues>1/42?lent+1:0;vues=somme=0;if(lent>1&&plaf>12e5&&D>1){lent=0;plaf*=.75;fit()}};
 let peint=0,duree=0,prevu=0;
@@ -844,7 +848,7 @@ const montrer=()=>{galet.classList.add('vu');clearTimeout(repos);if(!ouvert())re
 const ouvrir=o=>{galet.classList.toggle('ouvert',o);$('titre').setAttribute('aria-expanded',o);if(o){if(onglet==='reglages')onglet='lieu';rendre(true);demanderVignettes(false)}else corps.style.height='0px';montrer()};
 const choisir=o=>{onglet=o;rendre(true);demanderVignettes(false)};
 /* fondu court entre deux lieux ou deux temps */
-let fondu=0;const aller=(v,k='lieu')=>{if(v===S[k])return;S[k]=v;garder();etiquettes();if(ouvert()&&(onglet==='lieu'||onglet==='meteo'))rendre();if(calme)return paint();$('c').classList.add('part');clearTimeout(fondu);fondu=setTimeout(()=>{paint();$('c').classList.remove('part')},260)};
+let fondu=0;const aller=(v,k='lieu')=>{if(v===S[k])return;S[k]=v;if(k==='wx')accorder();garder();etiquettes();if(ouvert()&&(onglet==='lieu'||onglet==='meteo'))rendre();if(calme)return paint();$('c').classList.add('part');clearTimeout(fondu);fondu=setTimeout(()=>{paint();$('c').classList.remove('part')},260)};
 const voisin=n=>{aller(LX[(LX.indexOf(S.lieu)+n+LX.length)%LX.length]);montrer()};
 let dep=null;$('c').onpointerdown=e=>{dep=[e.clientX,e.clientY]};$('c').onpointercancel=()=>{dep=null};
 $('c').onpointerup=e=>{if(!dep)return;const x=e.clientX-dep[0],y=e.clientY-dep[1];dep=null;if(Math.abs(x)>45&&Math.abs(x)>1.4*Math.abs(y))voisin(x<0?1:-1);else if(Math.hypot(x,y)<14)ouvert()?ouvrir(false):vu()?cacher():montrer()};
@@ -865,7 +869,7 @@ addEventListener('keydown',e=>{const p={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,Arro
  else if(b&&(p||e.key==='Enter'||e.key===' ')){e.preventDefault();const s=SONS[+b.dataset.b];s.v=p?Math.max(0,Math.min(1,s.v+p*.1)):s.v>.04?0:.45;bulles();garder()}
  else if(!ouvert()&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))voisin(p);else if(e.key==='Tab')montrer()});
 galet.addEventListener('focusin',montrer);
-if(calme)S.mv=0;reprendre();
+if(calme)S.mv=0;accorder();reprendre();
 let last=0,fl=0;function loop(ms){const de=Math.min(.1,(ms-last)/1000);last=ms;mesurer(de);elan=Math.max(0,Math.min(1,elan+(joue?de:-de)/2.5));now+=de*S.mv/50*elan*elan*(3-2*elan);if(S.film&&joue){S.hour=(S.hour+de*.6)%24;if(ms-fl>Math.max(120,duree*2.5)){fl=ms;paint()}}if(elan&&(S.mv||S.film))draw(now);requestAnimationFrame(loop)}
 /* en mode réel, le décor n'est repeint que toutes les 5 minutes ; l'horloge suit chaque minute */
 const veille=()=>{horloge();hauteur();eveil();if((S.rh||S.rd)&&!S.film&&!prise&&Date.now()-peint>3e5)paint()};
@@ -881,7 +885,7 @@ async function prise_(nom){return Promise.all(['a','b'].map(async k=>{const f=no
 /* sur un lac, l'eau ne fait pas de vagues */
 const nomme=s=>s.n==='Vagues'&&S.lieu==='lac'?'Clapotis':s.n;
 /* pour chaque bulle, la prise qui va avec le lieu et le temps affichés */
-const CHOIX={Pluie:()=>['terrasse',1],Vagues:()=>MERS[S.lieu],Grillons:()=>day?['grillons',.5]:['nuit',.4],Vent:()=>plie()?['arbuste',1]:['herbes',.8]},rates={};
+const CHOIX={Feu:()=>['feu',1],Pluie:()=>[S.lieu==='ubud'?'terrasse':'foret',1],Vagues:()=>MERS[S.lieu],Grillons:()=>day?['grillons',.5]:['nuit',.4],Vent:()=>plie()?['arbuste',1]:['herbes',.8]},rates={};
 let audio=null,calcul=false,dormir=0,finVue='';const pistes={};
 const cleSon=n=>String(CHOIX[n]()),vol=s=>ici(s)?force(s.v):0,force=v=>v>.04?1.15*Math.pow(v,1.4):0;
 const glisser=(p,v,s)=>p.setTargetAtTime(v,audio.c.currentTime,s);
