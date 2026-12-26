@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kFvz7Pgw45A+bPL7JG7n1eigWuVdh/afsrTQPj4974g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gzDWRAVJmC/Hh8Yc5dpF8o+dJ0QKHkqIHH96eBRYZI8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hush v8.0</title>
+<title>Hush v8.1</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #nom i{display:inline-block;width:.21em;height:.21em;margin-left:.09em;border-radius:50%;background:var(--astre);box-shadow:0 0 .5em .12em var(--halo);animation:souffle 6s ease-in-out infinite}.pause #nom i{animation:none;box-shadow:none;opacity:.7}
 @keyframes souffle{50%{transform:scale(1.4);box-shadow:0 0 .8em .25em var(--halo)}}
 #tm{right:calc(28px + var(--sd));top:calc(max(var(--sh),30px) + 19px);font-size:24px;font-variant-numeric:tabular-nums}
-#pm{position:absolute;right:calc(28px + var(--sd));top:calc(max(var(--sh),30px) + 48px);font-size:16.5px;line-height:1.2;opacity:.88;pointer-events:none;font-variant-numeric:tabular-nums;transition:color .6s,opacity .4s}
+#pm{display:flex;gap:.55em;max-width:calc(100% - 56px - var(--sg) - var(--sd));white-space:nowrap;position:absolute;right:calc(28px + var(--sd));top:calc(max(var(--sh),30px) + 48px);font-size:16.5px;line-height:1.2;opacity:.88;pointer-events:none;font-variant-numeric:tabular-nums;transition:color .6s,opacity .4s}
 
 #galet{position:absolute;left:calc(14px + var(--sg));right:calc(14px + var(--sd));bottom:calc(max(var(--sb),12px) + 6px);max-width:420px;margin:0 auto;border-radius:40px;background:var(--papier);color:var(--encre);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);opacity:0;visibility:hidden;transform:translateY(16px) scale(.97);transform-origin:50% 100%;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.25,1),visibility .4s,background-color .6s,color .6s}
 #galet.vu{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.25,1),visibility 0s,background-color .6s,color .6s}
@@ -47,6 +47,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .temps{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;padding-bottom:4px}.temps button{width:calc(25% - 7.5px);font-size:14.5px;white-space:nowrap}
 .bulles{position:relative;height:262px;touch-action:none}.bulles button{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;display:grid;place-items:center;touch-action:none;cursor:ns-resize;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.3,1)}.bulles button::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bulle);transform:scale(var(--e));transition:transform .35s cubic-bezier(.2,.8,.3,1),background-color .6s,opacity .3s;pointer-events:auto}.bulles .non::before{opacity:.32}.bulles .non span{opacity:.8}.bulles span{position:relative}.bulles .tenu,.bulles .tenu::before{transition-duration:.08s}
 .aide{margin:0;padding:2px 6px 4px;font-size:15px;opacity:.86;text-align:center}
+#pm span{overflow:hidden;text-overflow:ellipsis}#pm b{flex:none;font-weight:400}
+.but{display:block;width:100%;height:46px;margin:6px 0 4px;padding:0 18px;border:0;border-radius:23px;background:var(--creux);color:inherit;font:inherit;text-align:center;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}.but::placeholder{color:inherit;opacity:.8}
 .mot{white-space:nowrap}.choix{display:flex;justify-content:center;gap:22px}.fait{display:flex;justify-content:center;align-items:center;gap:20px;padding:4px 0 8px}.fort{min-height:48px;padding:0 28px;border-radius:24px;background:var(--bulle);font-weight:500}
 .cur{padding:2px 6px 0}.cur label{display:flex;justify-content:space-between}.cur input{display:block;width:100%;height:40px;margin:0;accent-color:var(--astre2)}.duo{display:flex;align-items:center;justify-content:space-between;padding:0 1px 0 6px}
 @media (min-width:700px){#galet{left:calc(32px + var(--sg));right:auto;width:384px;margin:0;bottom:calc(max(var(--sb),20px) + 12px)}#corps{max-height:calc(var(--haut,100vh) - max(var(--sb),20px) - var(--sh) - 124px)}#nom{left:calc(44px + var(--sg));top:calc(max(var(--sh),24px) + 18px);font-size:40px}#tm{right:calc(44px + var(--sd));top:calc(max(var(--sh),24px) + 26px);font-size:28px}#pm{right:calc(44px + var(--sd));top:calc(max(var(--sh),24px) + 60px);font-size:18px}}
@@ -58,7 +60,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #onglets{padding:4px 20px 0}#ligne{padding:7px 10px 9px}#vue{padding:2px 20px 2px}.mot{min-height:40px}
 #vue[data-o=ciel],#vue[data-o=minuteur]{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:22px;align-items:center}
 [data-o=ciel] .val{grid-area:1/1}[data-o=ciel] .arc{grid-area:2/1}[data-o=ciel] .cote{grid-area:1/2/3/3;align-self:center}[data-o=ciel] .mots{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0;justify-items:start}[data-o=ciel] .mots.bas{display:flex;flex-direction:column;align-items:flex-start}
-[data-o=minuteur] .choix{grid-area:1/2;justify-content:flex-start;gap:14px}[data-o=minuteur] .fait{grid-area:3/2;justify-content:flex-start;gap:8px;padding:6px 0 4px}[data-o=minuteur] :is(.mots,.fait.cours){grid-area:4/1}[data-o=minuteur] .fait.cours{justify-content:space-between;padding:0}.fait .fort{min-height:44px;padding:0 18px}[data-o=minuteur]:has(.fait) .arc{grid-area:1/1/4/2}
+[data-o=minuteur] .choix{grid-area:1/2;justify-content:flex-start;gap:14px}[data-o=minuteur] .fait{grid-area:3/2;justify-content:flex-start;gap:8px;padding:6px 0 4px}[data-o=minuteur] :is(.mots,.fait.cours){grid-area:4/1}[data-o=minuteur] .fait.cours{justify-content:space-between;padding:0}.fait .fort{min-height:44px;padding:0 18px}[data-o=minuteur]:has(.fait) .arc{grid-area:1/1/4/2}[data-o=minuteur]:has(.but) .arc{grid-area:1/1/3/2}[data-o=minuteur] .but{grid-area:3/1;height:42px;margin:0;padding:0 14px}
 [data-o=minuteur] .val{grid-area:2/2;display:block;align-self:end;padding:0}[data-o=minuteur] .val span{display:block;padding:2px 0 0;min-height:24px}[data-o=minuteur] .arc{grid-area:1/1/5/2}[data-o=minuteur] .aide{grid-area:3/2;align-self:start;text-align:left;padding:4px 0}
 .lieux{gap:14px 12px;padding:10px 0 8px}.lieux button{flex-direction:row;gap:10px;text-align:left}.lieux .vg{width:62px;flex:none;margin:0}.temps{gap:8px 14px;padding:4px 0 2px}.temps button{flex-direction:column;gap:3px;width:calc(25% - 10.5px);text-align:center}
 .bulles{height:158px}[data-o=son] .aide{padding:0}
@@ -67,12 +69,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 </head>
 <body>
-<div id="dev"><canvas id="c" role="img" aria-label="Paysage animé"></canvas><h1 id="nom" style="margin:0">Hush<i></i></h1><div id="tm"></div><div id="pm" aria-live="off"></div></div>
+<div id="dev"><canvas id="c" role="img" aria-label="Paysage animé"></canvas><h1 id="nom" style="margin:0">Hush<i></i></h1><div id="tm"></div><div id="pm" aria-live="off"><span></span><b></b></div></div>
 <section id="galet" aria-label="Commandes"><div id="corps"><div id="dedans"><div id="onglets" role="tablist"></div><div id="vue" role="tabpanel"></div></div></div>
 <div id="ligne"><button id="titre" aria-expanded="false" aria-controls="corps"><img class="vg" data-vg="" alt=""><span><b></b><small></small></span></button><button id="jeu"><svg viewBox="0 0 60 60" width="60" height="60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.4" opacity=".2"/><circle id="reste" cx="30" cy="30" r="27" stroke-width="2.6" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 30 30)"/><path class="p1" d="M25.5 22.5v15M34.5 22.5v15" stroke-width="3.4"/><path class="p2" d="M26 21.5v17l13.5-8.5z" fill="currentColor" stroke-width="2.5"/></svg></button></div></section>
 <script>
-const $=i=>document.getElementById(i),S={lieu:'landes',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true,ry:0,mo:0};
-const VERSION = '8.0',KEY='hush.v1';
+const $=i=>document.getElementById(i),S={lieu:'landes',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true,ry:0,mo:0,but:''};
+const VERSION = '8.1',KEY='hush.v1';
 const OPT={lieu:['Lieu',{landes:'Côte landaise',lande:'Lande écossaise',bretagne:'Côte bretonne',ferret:'Cap Ferret',toscane:'Toscane',ubud:'Ubud, Bali',lac:'Lac au Canada'}],se:['Saison',{printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'}],wx:['Météo',{clair:'Clair',brume:'Brume',pluie:'Pluie',orage:'Orage',neige:'Neige',vent:'Vent',arc:'Arc-en-ciel'}],av:['Premier plan',{rive:'Végétation',eau:'Aucun'}]};
 const SD={printemps:115,ete:200,automne:298,hiver:20};
 /* Soleil de Rouen, ramené aux heures de la palette */
@@ -650,16 +652,38 @@ function campement(){const wide=W>H,bas=wide&&H<520,q=rng(801),br=mix(P[1],P[3],
  /* cercle de pierres, moitié du fond */
  const pi=[[176,160,156],[156,148,158],[192,172,154],[150,140,148]].map(c=>boise(c)),n=17,pe=(i,dv)=>{const a=(i+.5)/n*Math.PI*2,sn=Math.sin(a);if((sn>0)!==dv)return;const b=dv?1:.82,c=mix(mix(pi[i%4],te,nei*.15),[255,170,104],(dv?.08:.3)*(.4+.6*lit));galetMur(z,X+Math.cos(a)*w*.82,F+sn*w*.25-U*.008,U*.056*b*(.9+.3*q()),U*.044*b*(.9+.25*q()),c,q)};
  for(let i=0;i<n;i++)pe(i,false);z.fillStyle=css([58,38,42],.92);z.beginPath();z.ellipse(X,F-U*.004,w*.72,w*.19,0,0,7);z.fill();const br2=[84,58,54];tronc(z,X-w*.2,F-U*.034,w*.8,U*.036,-.5,br2,1431,0,1);tronc(z,X+w*.2,F-U*.034,w*.8,U*.036,.54,br2,1432,0,1);
- const d=lay.dev=cv(W,H),v=d.x,zz=z;tronc(v,X-w*.05,F-U*.014,w*.98,U*.043,.14,[98,68,60],1433,-1,1);tronc(v,X+w*.08,F-U*.016,w*.9,U*.038,-.19,[88,60,54],1434,1,1);
+ const d=lay.dev=cv(W,H),v=d.x,zz=z;tronc(v,X-w*.05,F-U*.014,w*.98,U*.043,.14,[62,42,42],1433,-1,1);tronc(v,X+w*.08,F-U*.016,w*.9,U*.038,-.19,[54,38,40],1434,1,1);
+ /* bûches de devant : dessus embrasé par le foyer */
+ {v.save();v.globalCompositeOperation='source-atop';const g=v.createRadialGradient(X,F-U*.05,0,X,F-U*.05,w*.56);g.addColorStop(0,css([255,150,64],.2));g.addColorStop(.5,css([226,84,32],.16));g.addColorStop(1,css([200,60,30],0));v.fillStyle=g;v.fillRect(X-w,F-w,w*2,w*2);v.restore()}
  {const q2=rng(1440);for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2,sn=Math.sin(a);if(sn<=0)continue;galetMur(v,X+Math.cos(a)*w*.82,F+sn*w*.25+U*.002,U*.062*(.9+.3*q2()),U*.047*(.9+.25*q2()),mix(pi[i%4],[255,170,104],.05+.06*lit),q2)}}
+ /* pierres de devant : face tournée vers le feu */
+ {v.save();v.globalCompositeOperation='source-atop';v.translate(X,F-U*.01);v.scale(1,.42);const R=w*1.02,g=v.createRadialGradient(0,0,R*.3,0,0,R);g.addColorStop(0,css([255,146,66],.5));g.addColorStop(.55,css([255,132,62],.3));g.addColorStop(1,css([255,120,60],0));v.fillStyle=g;v.fillRect(-R,-R,R*2,R*2);v.restore()}
  if(AV==='rive')touffes(v,X=>H*(wide?.985:.99)+U*.01*Math.sin(X/U*6),0,W,U*.07,mix(te,P[8],.26),Math.round(60*W/U),1.6,1450)}
-/* flammes : langues effilées dont l'ondulation monte, trois teintes l'une dans l'autre, bouts qui se détachent */
-function flammes(x,t){const f=lay.feu,ab=mouille()?.72:1,w=f.w,h=f.h*ab,X=f.x,Y=f.y-U*.012,n=9,ve=(vent(X,t)||0)*.1;x.save();
- const pu=.5+.5*Math.sin(t*1.7)*Math.sin(t*.63+1);let g=x.createRadialGradient(X,Y-h*.2,0,X,Y-h*.2,w*1.3);g.addColorStop(0,css([255,140,64],.34+.1*pu));g.addColorStop(1,'rgba(255,96,40,0)');x.fillStyle=g;x.fillRect(X-w*2,Y-w*2,w*4,w*4);
- for(const[k,c,o]of[[1,[240,108,52],.5],[.74,[252,158,64],.62],[.44,[255,226,150],.85]])for(let i=0;i<n;i++){const r=rng(i+1500),u=((i+.5)/n-.5)*.94,p=r()*20,s=.8+.5*r(),vie=.66+.18*Math.sin(t*1.9*s+p)+.12*Math.sin(t*3.7*s+p*2)+.07*Math.sin(t*6.1*s+p*3),hh=h*(1-2.3*u*u)*(.6+.45*r())*vie*(.4+.6*k)*1.25,l=w*(.1+.045*r())*(.4+.6*k),bx=X+u*w*.98,A=[],B=[];
-   for(let j=0;j<=14;j++){const v=j/14,on=w*.1*Math.pow(v,1.25)*(Math.sin(v*4.2-t*5.4*s+p)+.5*Math.sin(v*8.1-t*8.7*s+p*2))+ve*h*v*v,cx=bx-u*w*.62*v+on,z=l*Math.pow(1-v,.8)*(.62+.62*Math.sin(Math.PI*Math.min(1,v*1.25+.2)))*(1+.14*Math.sin(v*11-t*9*s+p));A.push([cx-z,Y-hh*v]);B.unshift([cx+z,Y-hh*v])}
-   g=x.createLinearGradient(0,Y,0,Y-hh);g.addColorStop(0,css(c,o*.5));g.addColorStop(.25,css(c,o));g.addColorStop(.68,css(c,o*.7));g.addColorStop(1,css(c,0));x.fillStyle=g;taille(x,[...A,...B]);x.fill()}
- for(let i=0;i<14;i++){const r=rng(i+1560),v=t*(.1+.09*r())+r(),m=Math.floor(v),a=v-m,q=rng(i*53+m),X2=X+(q()-.5)*w*.7+Math.sin(a*6+i)*w*.16*a+ve*h*2*a*a,Y2=Y-h*(.4+1.5*a);x.fillStyle=css([255,204,124],.9*(1-a)*Math.min(1,a*8));x.beginPath();x.arc(X2,Y2,U*.0024*(1.2-a*.6),0,7);x.fill()}x.restore()}
+/* feu : chaleur calculée en chaque point d'une petite image, rongée par une turbulence qui monte ; la couleur suit la chaleur, du rouge des bords au blanc du cœur */
+const FEUX=[[0,[206,50,20]],[.16,[238,92,28]],[.36,[255,146,44]],[.6,[255,202,88]],[.86,[255,238,178]],[1.12,[255,252,234]]],chaud=h=>{let i=1;while(i<FEUX.length-1&&h>FEUX[i][0])i++;const[a,p]=FEUX[i-1],[b,q]=FEUX[i];return mix(p,q,Math.max(0,Math.min(1,(h-a)/(b-a))))};
+let FOYER=null;
+function foyer(){const N=128,toile=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');return{c,x,w,h,I:x.createImageData(w,h)}},r=rng(1600),T=new Float32Array(N*N);for(const[c,a]of[[8,.6],[16,.28],[32,.12]]){const g=[...Array(c*c)].map(()=>r()),k=N/c,s=v=>v*v*(3-2*v);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=Math.floor(i/k),Y=Math.floor(j/k),u=s(i/k-X),v=s(j/k-Y),G=(m,n)=>g[(n%c)*c+m%c];T[j*N+i]+=a*((G(X,Y)*(1-u)+G(X+1,Y)*u)*(1-v)+(G(X,Y+1)*(1-u)+G(X+1,Y+1)*u)*v)}}
+ for(let i=0;i<T.length;i++)T[i]=Math.max(0,Math.min(1,(T[i]-.22)/.56));const L=new Uint8Array(261*3);for(let i=0;i<=260;i++)L.set(chaud(i/200).map(Math.round),i*3);
+ const d=document.createElement('canvas');d.width=20;d.height=30;const b=[...Array(64)].map((_,i)=>{const q=rng(1700+i),a=q()*6.283,z=Math.sqrt(q());return{u:Math.cos(a)*z,v:Math.sin(a)*z,s:.6+.9*q(),p:q()*20,f:.25+.5*q(),k:[...Array(6)].map((_,j)=>[j/6*6.283+q()*.5,.7+.5*q()])}});b.sort((m,n)=>m.v-n.v);
+ return FOYER={N,T,L,A:toile(112,160),B:toile(96,48),d,b}}
+/* plusieurs langues fines, chacune avec sa vie ; leurs épaisseurs s'ajoutent, donc transparentes au bord et claires là où elles se croisent ; la turbulence les tord puis les déchire en montant */
+function flamber(t,pl,bas){const F=FOYER||foyer(),{N,T,L,d}=F,{w,h,x,I,c}=bas?F.B:F.A,D=I.data,m=N-1,n=(a,b)=>{const i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j,p=(j&m)*N,q=((j+1)&m)*N,k=i&m,l=(i+1)&m;return(T[p+k]*(1-u)+T[p+l]*u)*(1-v)+(T[q+k]*(1-u)+T[q+l]*u)*v},an=bas?2.2:1,K=bas?6:8;
+ const G=[...Array(K)].map((_,i)=>{const r=rng(1800+i+(bas?50:0)),u=((i+.5)/K-.5)*(bas?1.5:.92)+(r()-.5)*.1,vie=n(i*29+7,t*(9+5*r())+i*41);return{u,p:r()*9,l:(bas?.1:.105)*(.8+.6*r()),h:Math.max(.12,(bas?.85:.98)*(1-(bas?.5:1.9)*u*u)*(.3+.78*vie)*(.75+.35*r()))}});
+ let o=0;const P=new Float32Array(K*2);for(let j=0;j<h;j++){const v=1-(j+.5)/h;let actif=0;for(let i=0;i<K;i++){const g=G[i],s=v/g.h;if(s<1){actif=1;P[i*2]=g.u*(1-.55*v)+.035*Math.sin(v*9-t*6+g.p)*s;P[i*2+1]=g.l*Math.pow(s+.1,.3)*Math.pow(1-s,.75)*1.35}else P[i*2+1]=0}
+  if(!actif){for(let i=0;i<w;i++,o+=4)D[o+3]=0;continue}const am=(bas?.1:.34)*Math.pow(v,.75),af=(bas?.04:.13)*Math.pow(v,.6),pe=pl*v*v,ba=Math.min(1,v/(bas?.4:.1));
+  for(let i=0;i<w;i++,o+=4){const u=(i+.5)/w*2-1,X=u-pe+(n(u*11*an+40,v*26+t*24)-.5)*am+(n(u*38*an+9,v*60+t*58)-.5)*af;let e=0;for(let k=0;k<K;k++){const z=P[k*2+1];if(!z)continue;const q=(X-P[k*2])/z;if(q<1&&q>-1)e+=(1-q*q)*.52}if(!bas&&v<.3)e+=.42*Math.max(0,1-v/.3)*Math.max(0,1-X*X/.24);if(!e){D[o+3]=0;continue}
+   const f=n(X*62*an,v*20+t*46),g=n(X*30*an+60,v*42+t*62);e=e*(.5+.85*f)-Math.max(0,g-.42)*v*2.1;e*=1-.35*v;if(e<=0){D[o+3]=0;continue}const k=Math.min(172,Math.round(e*165))*3;D[o]=L[k];D[o+1]=L[k+1];D[o+2]=L[k+2];D[o+3]=255*(1-Math.exp(-4.6*e))*ba}}
+ x.putImageData(I,0,0);if(bas)return;const y=d.getContext('2d');y.clearRect(0,0,20,30);y.drawImage(c,3,4,14,20)}
+/* lit de braises : charbons irréguliers dont l'incandescence va et vient lentement ; dev = ceux de devant les bûches */
+function charbons(x,t,dev){const f=lay.feu,{b}=FOYER||foyer(),fr=mouille()?.72:1;if(!dev){x.save();x.translate(f.x,f.y);x.scale(1,.3);const g=x.createRadialGradient(0,0,0,0,0,f.w*.62);g.addColorStop(0,css([255,196,104],.95*fr));g.addColorStop(.45,css([246,104,36],.8*fr));g.addColorStop(1,css([170,34,18],0));x.fillStyle=g;x.fillRect(-f.w,-f.w,f.w*2,f.w*2);x.restore()}
+ for(const c of b){if(dev!==c.v>.3)continue;const X=f.x+c.u*f.w*.58,Y=f.y+c.v*f.w*.145,l=Math.hypot(c.u,c.v),h=Math.max(0,(1.1-l*.8)*fr*(.62+.38*Math.sin(t*c.f+c.p)*Math.sin(t*.23+c.p*2))),s=U*.0092*c.s,p=k=>c.k.map(([a,r])=>[X+Math.cos(a)*r*s*k,Y+Math.sin(a)*r*s*.62*k]);
+  x.fillStyle=css(mix([84,30,26],[226,76,30],Math.min(1,h*1.5)),.55);taille(x,p(1));x.fill();x.fillStyle=css(chaud(.12+h*1.05),Math.min(1,h*1.5));taille(x,p(.72));x.fill()}
+ if(dev){x.save();x.globalCompositeOperation='lighter';x.translate(f.x,f.y+U*.014);x.scale(1,.26);const R=f.w*.72,g=x.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,css([255,120,44],.3*fr));g.addColorStop(.55,css([240,80,26],.2*fr));g.addColorStop(1,css([200,50,20],0));x.fillStyle=g;x.fillRect(-R,-R,R*2,R*2);x.restore()}}
+/* flammes : l'image de chaleur, son éblouissement, puis les étincelles ; lap = petites flammes qui lèchent les bûches de devant */
+function flammes(x,t){const f=lay.feu,ab=mouille()?.7:1,w=f.w*1.05,h=f.h*.86*ab,X=f.x,Y=f.y+U*.008,ve=(vent(X,t)||0)*.1;flamber(t,Math.max(-.55,Math.min(.55,ve*h/w*1.7)));const{d}=FOYER,{c}=FOYER.A;x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.globalCompositeOperation='lighter';x.globalAlpha=.12+.16*lit;x.drawImage(d,X-w*.95,Y-h*1.3,w*1.9,h*1.62);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(c,X-w/2,Y-h,w,h);
+ for(let i=0;i<18;i++){const r=rng(i+1560),v=t*(.12+.1*r())+r(),m=Math.floor(v),a=v-m,q=rng(i*53+m),x0=X+(q()-.5)*w*.5,k=q()*6,am=w*(.1+.16*q()),P2=a=>[x0+Math.sin(a*5+k)*am*a+ve*h*1.7*a*a,Y-h*(.35+1.25*a)],[X2,Y2]=P2(a),[X1,Y1]=P2(Math.max(0,a-.006));x.strokeStyle=css(chaud(.8-a*.75),(1-a)*Math.min(1,a*8));x.lineWidth=U*.0034*(1.1-a*.7);x.beginPath();x.moveTo(X1,Y1);x.lineTo(X2,Y2);x.stroke()}x.restore()}
+function lecher(x,t){const f=lay.feu,w=f.w*.9,h=f.h*(mouille()?.13:.2),Y=f.y+U*.018;flamber(t+31,0,true);x.save();x.imageSmoothingQuality='high';x.globalAlpha=.62;x.drawImage(FOYER.B.c,f.x-w/2,Y-h,w,h);x.restore()}
 /* panaches doux : fumée du feu, vapeur du gobelet */
 function panache(x,X,Y,w,h,c,o,t,n,ve){for(let i=0;i<n;i++){const a=(i/n+t)%1,R=w*(.35+1.5*a),X2=X+Math.sin(a*5-t*9)*w*.55*a+ve*h*a*a,Y2=Y-h*a,g=x.createRadialGradient(X2,Y2,0,X2,Y2,R);g.addColorStop(0,css(c,o*Math.pow(1-a,1.4)*Math.min(1,a*5)));g.addColorStop(1,css(c,0));x.fillStyle=g;x.fillRect(X2-R,Y2-R,R*2,R*2)}}
 function bivouac(x,t){const u=lay.up.x,ec=haut(u,t),wh=H-hz,f=lay.feu,b=H*.82-hz;x.setTransform(D,0,0,D,0,0);x.lineCap=x.lineJoin='round';x.drawImage(lay.up,0,0,W,hz);
@@ -669,10 +693,9 @@ function bivouac(x,t){const u=lay.up.x,ec=haut(u,t),wh=H-hz,f=lay.feu,b=H*.82-hz
  if(S.wx==='vent')clapot(x,t);mistLine(x);x.drawImage(lay.pres,0,0,W,H);plier(x,false,t);
  /* lueur du feu sur la rive : elle respire, sans clignoter */
  const v=.5+.2*Math.sin(t*2.3)+.13*Math.sin(t*3.9+1)+.1*Math.sin(t*5.7+2),halo=(R,e,o)=>{x.save();x.translate(f.x,f.y-U*.03);x.scale(1,e);const g=x.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,css([255,150,74],o*(.6+.8*v)));g.addColorStop(.45,css([255,138,70],o*.42*(.6+.8*v)));g.addColorStop(1,css([255,120,60],0));x.fillStyle=g;x.fillRect(-R,-R,R*2,R*2);x.restore()};
- x.globalCompositeOperation='screen';halo(U*.95,.3,.12+.46*lit);halo(U*.8,1,.05+.2*lit);x.globalCompositeOperation='source-over';
- x.drawImage(lay.fg,0,0,W,H);const ve=(vent(f.x,t)||0)*.35;{const[a,b,h]=lay.fum;panache(x,a,b,h*.045,h*.75,mix(P[1],P[3],.6),.22,t*.035,20,ve*.7)}panache(x,f.x,f.y-f.h*.75,U*.05,H*.3,mix(P[1],P[3],.5),.13,t*.045,22,ve);flammes(x,t);x.drawImage(lay.dev,0,0,W,H);
- /* braises entre les bûches */
- for(let i=0;i<16;i++){const r=rng(i+1580),o=.35+.35*Math.sin(t*(.7+r())+i*2),X=f.x+(r()-.5)*f.w*1.0,Y=f.y+U*(.006+.012*r());x.fillStyle=css([255,150,70],Math.max(0,o));x.beginPath();x.ellipse(X,Y,U*(.003+.004*r()),U*.0022,0,0,7);x.fill()}
+ x.globalCompositeOperation='screen';halo(U*1.05,.3,.18+.56*lit);halo(U*.85,1,.07+.24*lit);x.globalCompositeOperation='source-over';
+ x.drawImage(lay.fg,0,0,W,H);const ve=(vent(f.x,t)||0)*.35;{const[a,b,h]=lay.fum;panache(x,a,b,h*.045,h*.75,mix(P[1],P[3],.6),.22,t*.035,20,ve*.7)}charbons(x,t,false);panache(x,f.x,f.y-f.h*.95,U*.05,H*.3,mix(P[1],P[3],.5),.13,t*.045,22,ve);flammes(x,t);x.drawImage(lay.dev,0,0,W,H);
+ charbons(x,t,true);lecher(x,t);
  x.globalCompositeOperation='screen';halo(U*.36,.7,.1+.16*lit);x.globalCompositeOperation='source-over';
  const[a,c,w]=lay.the;panache(x,a,c,w*.7,w*5,mix(P[3],[255,240,224],.5),.22,t*.05,12,ve*.4);
  if(lay.er&&S.wx!=='vent'){const[ex,ey,h]=lay.er,C=erables();for(let i=0;i<9;i++){const r=rng(i+1660),v=t*(.045+.03*r())+r(),m=Math.floor(v),k=v-m,q=rng(i*31+m),X=ex+(q()-.62)*h*.7-ve*h*.5*k+Math.sin(t*(.9+r())+i)*U*.03,Y=ey-h*(.72-.3*q())+(h*.74)*k,z=U*.0115;x.save();x.translate(X,Y);x.rotate(Math.sin(t*.8+i*2)*1.2+i);x.scale(1,.3+.7*Math.abs(Math.cos(t*(1.1+r())+i)));x.fillStyle=css(C[i%4],Math.min(1,k*7,(1-k)*7));x.beginPath();for(const d of[-1,0,1]){const g=d*.95,l=z*(d?.8:1),a=Math.sin(g),b=-Math.cos(g);x.moveTo(0,0);x.quadraticCurveTo(a*l*.5-b*l*.36,b*l*.5+a*l*.36,a*l,b*l);x.quadraticCurveTo(a*l*.5+b*l*.36,b*l*.5-a*l*.36,0,0)}x.fill();x.restore()}}
@@ -770,16 +793,16 @@ const grainer=x=>{x.globalCompositeOperation='overlay';x.setTransform(1,0,0,1,0,
 function mistLine(x){const g=x.createLinearGradient(0,hz-H*.012,0,hz+H*.03);g.addColorStop(0,css(P[3],0));g.addColorStop(.32,css(mix(P[3],P[1],.3),.6));g.addColorStop(1,css(P[1],0));x.fillStyle=g;x.fillRect(0,hz-H*.012,W,H*.045)}
 const hm=h=>{const m=Math.round(h*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 /* Le dosage est gardé pour tous les lieux ; ici() dit si le son a un sens dans le lieu affiché : on n'entend que ce que l'on voit */
-const ici=s=>s.n==='Vagues'?!!MERS[S.lieu]:s.n==='Feu'?S.lieu==='lac':s.n==='Grillons'?S.lieu==='toscane':s.n==='Orage'?S.wx==='orage':s.n==='Fontaine'?S.lieu==='ubud':true;
-const SONS=[['Pluie',0,88,84],['Vagues',.6,204,62],['Vent',.3,266,148],['Feu',.6,92,204],['Orage',0,186,206],['Grillons',.4,186,58],['Fontaine',.55,204,62]].map(([n,v,x,y])=>({n,v,x,y,X:x,Y:y}));
+const ici=s=>s.n==='Vagues'?!!MERS[S.lieu]:s.n==='Feu'?S.lieu==='lac':s.n==='Grillons'?S.lieu==='toscane':s.n==='Orage'?S.wx==='orage':s.n==='Fontaine'||s.n==='Gamelan'?S.lieu==='ubud':true;
+const SONS=[['Pluie',0,88,84],['Vagues',.6,204,62],['Vent',.3,266,148],['Feu',.6,92,204],['Orage',0,186,206],['Grillons',.4,186,58],['Fontaine',.55,204,62],['Gamelan',.45,92,204]].map(([n,v,x,y])=>({n,v,x,y,X:x,Y:y}));
 /* Réglages gardés sur l'appareil, sous une clé propre à Hush : l'adresse est partagée avec d'autres applications */
-const GARDES=['lieu','hour','day','rh','rd','wx','av','mv','rf','ve','ry','mo'];
-/* Dosage de départ des bulles pour chaque temps, dans l'ordre de SONS (Pluie, Vagues, Vent, Feu, Orage, Grillons, Fontaine).
+const GARDES=['lieu','hour','day','rh','rd','wx','av','mv','rf','ve','ry','mo','but'];
+/* Dosage de départ des bulles pour chaque temps, dans l'ordre de SONS (Pluie, Vagues, Vent, Feu, Orage, Grillons, Fontaine, Gamelan).
    Choisir un temps repart de ce dosage ; les bulles restent libres ensuite, et ce réglage tient jusqu'au prochain changement de temps. */
-const ACCORD={clair:[0,.6,.3,.6,0,.4,.55],brume:[0,.45,.12,.6,0,.25,.5],pluie:[.65,.5,.15,.45,0,0,.35],orage:[.85,.75,.5,.4,.65,0,.25],neige:[0,.4,.2,.6,0,0,.45],vent:[0,.8,.75,.65,0,.15,.35],arc:[.25,.55,.25,.55,0,.2,.5]};
+const ACCORD={clair:[0,.6,.3,.6,0,.4,.55,.45],brume:[0,.45,.12,.6,0,.25,.5,.4],pluie:[.65,.5,.15,.45,0,0,.35,.25],orage:[.85,.75,.5,.4,.65,0,.25,0],neige:[0,.4,.2,.6,0,0,.45,.4],vent:[0,.8,.75,.65,0,.15,.35,.25],arc:[.25,.55,.25,.55,0,.2,.5,.4]};
 const accorder=()=>SONS.forEach((s,i)=>s.v=ACCORD[S.wx][i]);
 const garder=()=>{try{localStorage.setItem(KEY,JSON.stringify({...Object.fromEntries(GARDES.map(k=>[k,S[k]])),temps:S.wx,pomo:Y.phase?{phase:Y.phase,n:Y.n,tot:Y.tot,...joue?{fin:Date.now()+Y.reste*1000}:{reste:Y.reste}}:0,sons:SONS.map(s=>+s.v.toFixed(2))}))}catch(e){}};
-const reprendre=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['lieu','wx','av'])if(typeof o[k]==='string'&&Object.hasOwn(OPT[k][1],o[k]))S[k]=o[k];for(const[k,a,b]of[['hour',0,24],['day',1,365],['mv',0,100],['rf',0,100],['ry',0,2],['mo',0,1]])if(typeof o[k]==='number'&&o[k]>=a&&o[k]<=b)S[k]=o[k];S.ry|=0;S.mo|=0;retrouver(o.pomo);for(const k of['rh','rd','ve'])if(typeof o[k]==='boolean')S[k]=o[k];accorder();if(o.temps===S.wx&&Array.isArray(o.sons))SONS.forEach((s,i)=>{const v=o.sons[i];if(typeof v==='number'&&v>=0&&v<=1)s.v=v})}catch(e){}};
+const reprendre=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['lieu','wx','av'])if(typeof o[k]==='string'&&Object.hasOwn(OPT[k][1],o[k]))S[k]=o[k];for(const[k,a,b]of[['hour',0,24],['day',1,365],['mv',0,100],['rf',0,100],['ry',0,2],['mo',0,1]])if(typeof o[k]==='number'&&o[k]>=a&&o[k]<=b)S[k]=o[k];S.ry|=0;S.mo|=0;if(typeof o.but==='string')S.but=o.but.slice(0,40);retrouver(o.pomo);for(const k of['rh','rd','ve'])if(typeof o[k]==='boolean')S[k]=o[k];accorder();if(o.temps===S.wx&&Array.isArray(o.sons))SONS.forEach((s,i)=>{const v=o.sons[i];if(typeof v==='number'&&v>=0&&v<=1)s.v=v})}catch(e){}};
 /* finesse : baisse d'un cran si l'appareil reste deux fois de suite sous 42 images par seconde */
 let plaf=24e5,vues=0,somme=0,lent=0;const mesurer=de=>{if(document.hidden||calcul||S.film||!S.mv||elan<1||vite||Date.now()-peint<1500){vues=somme=0;return}somme+=de;if(++vues<90)return;lent=somme/vues>1/42?lent+1:0;vues=somme=0;if(lent>1&&plaf>12e5&&D>1){lent=0;plaf*=.75;fit()}};
 let peint=0,duree=0,prevu=0;
@@ -790,7 +813,7 @@ function paint(){prevu=0;reel();const w=wei(S.day);S.se=Object.keys(w).sort((a,b
 const demander=()=>{if(!prevu)prevu=requestAnimationFrame(fit)};
 /* la scène prend la taille de l'écran ; le nombre de points est plafonné, et réduit pendant qu'on déplace le soleil */
 /* installée sur l'iPhone en portrait, l'application reçoit une hauteur amputée de la zone de l'encoche : on reprend alors celle de l'écran */
-function hauteur(){const p=innerHeight>=innerWidth,a=screen.width,b=screen.height,l=p?Math.min(a,b):Math.max(a,b),e=p?Math.max(a,b):Math.min(a,b),haut=$('tm').offsetTop-19,manque=e-innerHeight,plein=navigator.standalone===true&&Math.abs(innerWidth-l)<2&&manque>0&&manque<=haut+4;document.documentElement.style.setProperty('--haut',(plein?e:innerHeight)+'px');if(scrollY)scrollTo(0,0)}
+function hauteur(){const p=innerHeight>=innerWidth,a=screen.width,b=screen.height,l=p?Math.min(a,b):Math.max(a,b),e=p?Math.max(a,b):Math.min(a,b),haut=$('tm').offsetTop-19,manque=e-innerHeight,plein=navigator.standalone===true&&Math.abs(innerWidth-l)<2&&manque>0&&manque<=haut+4;document.documentElement.style.setProperty('--haut',(plein?e:innerHeight)+'px');if(scrollY&&document.activeElement.id!=='but')scrollTo(0,0)}
 for(const n of['resize','orientationchange','pageshow'])addEventListener(n,hauteur);
 /* l'iPhone tourne : la pierre ouverte reprend la bonne disposition */
 matchMedia('(orientation:landscape) and (max-height:520px)').addEventListener('change',()=>{if(ouvert()){hauteur();rendre()}});
@@ -824,7 +847,7 @@ const majY=()=>{garder();eveil();etiquettes();if(ouvert()&&onglet==='minuteur')r
 /* reprise après une fermeture : la session continue si elle court encore ; sinon elle est comptée une fois et on attend */
 function retrouver(o){if(!o||!['travail','pause','attente'].includes(o.phase)||!(o.n>=0&&o.n<1e4)||!(o.tot>=0&&o.tot<=5400))return;Y.phase=o.phase;Y.n=o.n|0;Y.tot=o.tot;
  if(typeof o.reste==='number'&&o.reste>=0&&o.reste<=5700){Y.reste=o.reste;joue=false}else if(typeof o.fin==='number'&&Math.abs(o.fin-Date.now())<432e5){Y.reste=0;if(Y.phase!=='attente'){Y.reste=Math.min(5700,(o.fin-Date.now())/1000);avancer(0)}}else Y.phase=''}
-setInterval(()=>{const n=Date.now(),e=(n-T.vu)/1000;T.vu=n;if(joue&&Y.phase){const p=Y.phase;if(p!=='attente')avancer(e);if(p!==Y.phase)return majY();etiquettes();if(ouvert()&&onglet==='minuteur'&&S.mo&&Math.ceil(Y.reste/60)!==Math.ceil((Y.reste+e)/60))rendre();return}
+setInterval(()=>{const n=Date.now(),e=(n-T.vu)/1000;T.vu=n;if(joue&&Y.phase){const p=Y.phase;if(p!=='attente')avancer(e);if(p!==Y.phase)return majY();etiquettes();if(ouvert()&&onglet==='minuteur'&&S.mo&&p!=='attente'&&Math.ceil(Y.reste/60)!==Math.ceil((Y.reste+e)/60))rendre();return}
  if(!joue||!T.min)return;T.reste-=e;if(T.reste<=0){T.reste=0;joue=false;eveil()}etiquettes();if(ouvert()&&onglet==='minuteur'&&!prise)rendre()},1000);
 /* écran gardé allumé tant que l'ambiance joue ; iOS lâche le verrou dès que l'application est masquée, on le redemande au retour et au toucher */
 let verrou=null,demande=false,refus=false;
@@ -834,15 +857,16 @@ document.addEventListener('visibilitychange',eveil);addEventListener('pointerup'
 /* textes de la pierre */
 const instant=()=>!T.min&&(S.wx==='vent'||S.wx==='arc')?OPT.se[1][S.se]+(S.wx==='vent'?', grand vent':', arc-en-ciel'):(L<5.2||L>21.6?'Nuit ':L<10?'Matin ':L<18?'Journée ':'Soir ')+{printemps:'de printemps',ete:'d’été',automne:'d’automne',hiver:'d’hiver'}[S.se]+(T.min?', '+mn()+' min':S.wx==='clair'?'':', '+S.wx);
 const instantY=()=>Y.phase==='attente'?'Prêt, '+sess().toLowerCase():(!joue?'Suspendu, ':Y.phase==='travail'?sess()+', ':Y.n%4?'Pause, ':'Grande pause, ')+mnY();
-function etiquettes(){const t=$('titre');t.querySelector('b').textContent=NOMS[S.lieu];t.querySelector('small').textContent=Y.phase?instantY():joue?instant():T.min&&!T.reste?'Terminé':'En pause';$('pm').textContent=!Y.phase?'':Y.phase==='attente'?'Touche pour reprendre':(Y.phase==='pause'?(Y.n%4?'Pause ':'Grande pause '):'')+mnY();document.body.classList.toggle('attend',Y.phase==='attente');poserVignettes();suivreSon();document.body.classList.toggle('pause',!joue);$('jeu').setAttribute('aria-label',Y.phase==='attente'?'Lancer la session':joue?'Mettre en pause':'Reprendre');$('reste').setAttribute('stroke-dasharray',(Y.phase?(Y.tot?Math.min(1,Y.reste/Y.tot)*100:100):T.min?T.reste/(T.min*60)*100:100).toFixed(1)+' 100')}
+function etiquettes(){const t=$('titre');t.querySelector('b').textContent=NOMS[S.lieu];t.querySelector('small').textContent=Y.phase?instantY():joue?instant():T.min&&!T.reste?'Terminé':'En pause';$('pm').firstChild.textContent=Y.phase==='travail'?S.but:'';$('pm').lastChild.textContent=!Y.phase?'':Y.phase==='attente'?'Touche pour reprendre':(Y.phase==='pause'?(Y.n%4?'Pause ':'Grande pause '):'')+mnY();document.body.classList.toggle('attend',Y.phase==='attente');poserVignettes();suivreSon();document.body.classList.toggle('pause',!joue);$('jeu').setAttribute('aria-label',Y.phase==='attente'?'Lancer la session':joue?'Mettre en pause':'Reprendre');$('reste').setAttribute('stroke-dasharray',(Y.phase?(Y.tot?Math.min(1,Y.reste/Y.tot)*100:100):T.min?T.reste/(T.min*60)*100:100).toFixed(1)+' 100')}
 /* courbe du ciel : une seule onde lisse ; l'horizon monte en hiver et descend en été, il la coupe au lever et au coucher */
 const xh=h=>14+h/24*290,ys=(h,o)=>66-48*Math.cos((h-(o.up+o.down)/2)/12*Math.PI);
 const astre=(x,y,nuit)=>`<circle cx="${x}" cy="${y}" r="21" fill="var(--halo)"/>${nuit?`<path transform="translate(${x-.5} ${y+.5})" d="M3 -12A12.5 12.5 0 1 0 12 4A10.5 10.5 0 0 1 3 -12Z" fill="var(--astre2)"/>`:`<circle cx="${x}" cy="${y}" r="12.5" fill="var(--astre2)"/>`}`;
 const mots=(k,o)=>Object.entries(o).map(([v,n])=>`<button class="mot" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${n}</button>`).join('');
 let onglet='lieu',prise=null;
 /* même arc que la durée : l'astre y avance avec la session, il ne se tire pas */
+const txt=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function pomo(){const ry=RYTHMES[S.ry],att=Y.phase==='attente',u=!Y.phase||att||!Y.tot?0:Math.max(0,Math.min(1,1-Y.reste/Y.tot)),a=Math.PI*(1-u),x=(159+136*Math.cos(a)).toFixed(1),y=(104-84*Math.sin(a)).toFixed(1);
- return `<div class="val"><output>${!Y.phase?ry[0]+' min':att?'Prêt':mnY()}</output><span>${!Y.phase?'puis '+ry[1]+' min de pause':Y.phase==='pause'?(Y.n%4?'Pause':'Grande pause'):sess()}</span></div><svg class="arc" style="cursor:auto;touch-action:auto" viewBox="0 0 318 128" fill="none" aria-hidden="true"><path d="M4 104H314" stroke="currentColor" stroke-width="1.3" opacity=".26" stroke-linecap="round"/><path d="M23 104A136 84 0 0 1 295 104" stroke="currentColor" stroke-width="2.2" opacity=".42" stroke-linecap="round" stroke-dasharray=".1 7"/>${u>.005?`<path d="M23 104A136 84 0 0 1 ${x} ${y}" stroke="var(--astre2)" stroke-width="3" stroke-linecap="round"/>`:''}${astre(+x,+y,Y.phase==='pause')}</svg>${!Y.phase||att?`<div class="mots">${RYTHMES.map((q,i)=>`<button class="mot" data-y="${i}" aria-pressed="${S.ry===i}" aria-label="${q[0]} minutes de travail, ${q[1]} de pause">${q[0]} et ${q[1]}</button>`).join('')}</div>`:''}<div class="fait${!Y.phase||att?'':' cours'}">${!Y.phase||att?`<button class="fort" data-p="go">${att?'Reprendre':'Commencer'}</button>`:`<button class="mot" data-p="plus">+ 5 min</button><button class="mot" data-p="passer">Passer</button>`}${Y.phase?'<button class="mot" data-p="fin">Arrêter</button>':''}</div>`}
+ return `<div class="val"><output>${!Y.phase?ry[0]+' min':att?'Prêt':mnY()}</output><span>${!Y.phase?'puis '+ry[1]+' min de pause':Y.phase==='pause'?(Y.n%4?'Pause':'Grande pause'):sess()}</span></div><svg class="arc" style="cursor:auto;touch-action:auto" viewBox="0 0 318 128" fill="none" aria-hidden="true"><path d="M4 104H314" stroke="currentColor" stroke-width="1.3" opacity=".26" stroke-linecap="round"/><path d="M23 104A136 84 0 0 1 295 104" stroke="currentColor" stroke-width="2.2" opacity=".42" stroke-linecap="round" stroke-dasharray=".1 7"/>${u>.005?`<path d="M23 104A136 84 0 0 1 ${x} ${y}" stroke="var(--astre2)" stroke-width="3" stroke-linecap="round"/>`:''}${astre(+x,+y,Y.phase==='pause')}</svg>${!Y.phase||att?`<input class="but" id="but" type="text" maxlength="40" placeholder="Sur quoi travailles-tu ?" aria-label="Objectif de la session, facultatif" autocomplete="off" enterkeyhint="done" value="${txt(S.but)}"><div class="mots">${RYTHMES.map((q,i)=>`<button class="mot" data-y="${i}" aria-pressed="${S.ry===i}" aria-label="${q[0]} minutes de travail, ${q[1]} de pause">${q[0]} et ${q[1]}</button>`).join('')}</div>`:''}<div class="fait${!Y.phase||att?'':' cours'}">${!Y.phase||att?`<button class="fort" data-p="go">${att?'Reprendre':'Commencer'}</button>`:`<button class="mot" data-p="plus">+ 5 min</button><button class="mot" data-p="passer">Passer</button>`}${Y.phase?'<button class="mot" data-p="fin">Arrêter</button>':''}</div>`}
 const VUES={
 ciel(){const o=sun(S.day),nuit=S.hour<o.up||S.hour>o.down;let d='';for(let h=0;h<=24;h+=.25)d+=(h?'L':'M')+xh(h).toFixed(1)+' '+ys(h,o).toFixed(1);
  return `<div class="val"><output>${hm(S.hour)}</output><button class="mot" data-a="reel" aria-pressed="${S.rh&&S.rd}">Maintenant</button></div><svg class="arc" data-arc="heure" viewBox="0 0 318 134" fill="none" tabindex="0" role="slider" aria-label="Heure du paysage" aria-valuemin="0" aria-valuemax="24" aria-valuenow="${S.hour.toFixed(1)}" aria-valuetext="${hm(S.hour)}"><path d="M4 ${ys(o.up,o).toFixed(1)}H314" stroke="currentColor" stroke-width="1.3" opacity=".26" stroke-linecap="round"/><path d="${d}" stroke="currentColor" stroke-width="2.2" opacity=".42" stroke-linecap="round" stroke-dasharray=".1 7"/>${astre(xh(S.hour),ys(S.hour,o),nuit)}</svg><div class="cote"><div class="mots">${mots('se',OPT.se[1])}</div><div class="mots bas"><button class="mot" data-a="film" aria-pressed="${S.film}">Voir une journée</button><button class="mot" data-a="reglages">Réglages</button></div></div>`},
@@ -865,7 +889,7 @@ function rendre(neuf){const a=document.activeElement,f=!neuf&&clavier&&vue.conta
 let repos=0;const vu=()=>galet.classList.contains('vu'),ouvert=()=>galet.classList.contains('ouvert');
 const cacher=()=>{if(galet.contains(document.activeElement))document.activeElement.blur();galet.classList.remove('vu')};
 const montrer=()=>{galet.classList.add('vu');clearTimeout(repos);if(!ouvert())repos=setTimeout(cacher,7000)};
-const ouvrir=o=>{galet.classList.toggle('ouvert',o);$('titre').setAttribute('aria-expanded',o);if(o){if(onglet==='reglages')onglet='lieu';rendre(true);demanderVignettes(false)}else corps.style.height='0px';montrer()};
+const ouvrir=o=>{if(!o&&champ())champ().blur();galet.classList.toggle('ouvert',o);$('titre').setAttribute('aria-expanded',o);if(o){if(onglet==='reglages')onglet='lieu';rendre(true);demanderVignettes(false)}else corps.style.height='0px';montrer()};
 const choisir=o=>{onglet=o;rendre(true);demanderVignettes(false)};
 /* fondu court entre deux lieux ou deux temps */
 let fondu=0;const aller=(v,k='lieu')=>{if(v===S[k])return;S[k]=v;if(k==='wx')accorder();garder();etiquettes();if(ouvert()&&(onglet==='lieu'||onglet==='meteo'))rendre();if(calme)return paint();$('c').classList.add('part');clearTimeout(fondu);fondu=setTimeout(()=>{paint();$('c').classList.remove('part')},260)};
@@ -874,10 +898,17 @@ let dep=null;$('c').onpointerdown=e=>{dep=[e.clientX,e.clientY]};$('c').onpointe
 $('c').onpointerup=e=>{if(!dep)return;const x=e.clientX-dep[0],y=e.clientY-dep[1];dep=null;if(Math.abs(x)>45&&Math.abs(x)>1.4*Math.abs(y))voisin(x<0?1:-1);else if(Math.hypot(x,y)<14){if(Y.phase==='attente'&&!ouvert()){travailler();montrer()}else ouvert()?ouvrir(false):vu()?cacher():montrer()}};
 $('onglets').innerHTML=[['lieu','Lieu'],['ciel','Saison'],['meteo','Météo'],['son','Son'],['minuteur','Minuteur']].map(([k,n])=>`<button role="tab" data-o="${k}">${n}</button>`).join('');$('onglets').onclick=e=>{const b=e.target.closest('[data-o]');if(b)choisir(b.dataset.o)};
 $('titre').onclick=()=>ouvrir(!ouvert());$('jeu').onclick=()=>{if(Y.phase==='attente'){travailler();return montrer()}joue=!joue;if(Y.phase)garder();eveil();if(joue&&T.min&&!T.reste)T.reste=T.min*60;T.vu=Date.now();etiquettes();if(ouvert()&&onglet==='minuteur')rendre();montrer()};
-vue.onclick=e=>{const b=e.target.closest('button');if(!b)return;const{m,y,p}=b.dataset;if(m){S.mo=+m;garder();return rendre()}if(y){S.ry=+y;garder();return rendre()}
+vue.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(champ())champ().blur();const{m,y,p}=b.dataset;if(m){S.mo=+m;garder();return rendre()}if(y){S.ry=+y;garder();return rendre()}
  if(p){if(p==='go')return travailler();if(p==='plus'){Y.reste+=300;Y.tot=Math.max(Y.tot,Y.reste)}if(p==='passer'){suite();joue=true}if(p==='fin')phaser('');return majY()}
  const{l,k,v,a}=b.dataset;if(l)return aller(l);if(k==='wx')return aller(v,k);if(a==='reglages')return choisir(a);if(a==='reel'){S.rh=S.rd=true;S.film=false;fit()}if(a==='eveil'){S.ve=!S.ve;eveil();rendre()}if(a==='film'){S.film=!S.film;if(S.film){S.rh=false;joue=true;eveil()}else fit();etiquettes();rendre()}if(k){S[k]=v;if(k==='se'){S.day=SD[v];S.rd=false}paint();if(k==='av')rendre()}if(a||k)garder()};
-vue.oninput=e=>{const i=e.target.id;if(i!=='mv'&&i!=='rf')return;S[i]=+e.target.value;$(i==='mv'?'om':'or').textContent=pc(S[i]);if(i==='rf'&&!S.mv)demander();garder()};
+vue.oninput=e=>{const i=e.target.id;if(i==='but'){S.but=e.target.value.slice(0,40);return}if(i!=='mv'&&i!=='rf')return;S[i]=+e.target.value;$(i==='mv'?'om':'or').textContent=pc(S[i]);if(i==='rf'&&!S.mv)demander();garder()};
+/* objectif : au-dessus du clavier, la pierre monte juste assez pour laisser voir le champ */
+const champ=()=>document.activeElement&&document.activeElement.id==='but'?document.activeElement:null;let monte=0;
+function clavierVu(){const c=champ(),v=window.visualViewport;let m=0;if(c&&v)m=Math.max(0,Math.round(galet.offsetTop+c.getBoundingClientRect().bottom-galet.getBoundingClientRect().top-(v.offsetTop+v.height)+16));if(m===monte)return;monte=m;galet.style.transform=m?`translateY(${-m}px)`:''}
+if(window.visualViewport)for(const n of['resize','scroll'])visualViewport.addEventListener(n,clavierVu);
+vue.addEventListener('focusin',e=>{if(e.target.id==='but'){e.target.select();setTimeout(clavierVu,350)}});
+vue.addEventListener('focusout',e=>{if(e.target.id==='but'){S.but=S.but.trim();garder();setTimeout(()=>{clavierVu();hauteur()},50)}});
+vue.addEventListener('keydown',e=>{if(e.target.id==='but'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 /* gestes sur les courbes et les bulles */
 const regler=(arc,v)=>{if(arc==='heure'){S.hour=Math.max(0,Math.min(23.95,v));S.rh=S.film=false;vite=true;demander()}else{if(Y.phase){phaser('');garder()}T.min=Math.round(Math.max(0,Math.min(120,v))/5)*5;T.reste=T.min*60;T.vu=Date.now();etiquettes();rendre()}};
 const lacher=()=>{if(!vite)return;vite=false;cancelAnimationFrame(prevu);fit();garder()};
@@ -896,19 +927,19 @@ let last=0,fl=0;function loop(ms){const de=Math.min(.1,(ms-last)/1000);last=ms;m
 /* en mode réel, le décor n'est repeint que toutes les 5 minutes ; l'horloge suit chaque minute */
 const veille=()=>{horloge();hauteur();eveil();if((S.rh||S.rd)&&!S.film&&!prise&&Date.now()-peint>3e5)paint()};
 setInterval(veille,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)veille()});
-let attente=0;new ResizeObserver(()=>{clearTimeout(attente);attente=setTimeout(()=>{const d=$('dev');if(d.clientWidth!==W||d.clientHeight!==H){fit();if(ouvert())rendre()}},120)}).observe($('dev'));
+let attente=0;new ResizeObserver(()=>{clearTimeout(attente);attente=setTimeout(()=>{const d=$('dev');if(d.clientWidth!==W||d.clientHeight!==H){fit();if(ouvert()&&!champ())rendre()}},120)}).observe($('dev'));
 /* ---------- Son ----------
    De vraies prises de son, dossier sons/, faites par preparer-sons.py. Chacune superpose deux boucles stéréo de durées sans rapport ;
    une fois lancées, elles tournent sans programme (écran verrouillé). */
 /* Lecture : une piste par bulle. sortie -> limiteur doux -> marche (pause) -> fin (minuteur) */
 /* prise, force, coupure des aigus pour une mer lointaine. Un lieu absent n'a pas de mer : ni son, ni bulle. */
-const MERS={landes:['rouleaux',1],bretagne:['rochers',1],lande:['rochers',.7,1100],ferret:['clapot',.9],lac:['clapot',.5]},MARGE=.5,DUREES={a:64,b:41},COURTES={fontaine:{a:37,b:23}};
+const MERS={landes:['rouleaux',1],bretagne:['rochers',1],lande:['rochers',.7,1100],ferret:['clapot',.9],lac:['clapot',.5]},MARGE=.5,DUREES={a:64,b:41},COURTES={fontaine:{a:37,b:23},gamelan:{a:174},feu:{a:128}};
 const chargerSon=async f=>{const rep=await fetch('sons/'+f+'.m4a');if(!rep.ok)throw 0;return audio.c.decodeAudioData(await rep.arrayBuffer())};
-const prise_=nom=>Promise.all(['a','b'].map(async k=>({tampon:await chargerSon(nom+'-'+k),duree:(COURTES[nom]||DUREES)[k]})));
+const prise_=nom=>Promise.all(Object.entries(COURTES[nom]||DUREES).map(async([k,duree])=>({tampon:await chargerSon(nom+'-'+k),duree})));
 /* sur un lac, l'eau ne fait pas de vagues */
 const nomme=s=>s.n==='Vagues'&&S.lieu==='lac'?'Clapotis':s.n;
 /* pour chaque bulle, la prise qui va avec le lieu et le temps affichés */
-const CHOIX={Feu:()=>['feu',1],Fontaine:()=>['fontaine',.7],Pluie:()=>[S.lieu==='ubud'?'terrasse':'foret',1],Vagues:()=>MERS[S.lieu],Grillons:()=>day?['grillons',.5]:['nuit',.4],Vent:()=>plie()?['arbuste',1]:['herbes',.8]},rates={};
+const CHOIX={Feu:()=>['feu',2.2],Fontaine:()=>['fontaine',.7],Gamelan:()=>['gamelan',.42],Pluie:()=>[S.lieu==='ubud'?'terrasse':'foret',1],Vagues:()=>MERS[S.lieu],Grillons:()=>day?['grillons',.5]:['nuit',.4],Vent:()=>plie()?['arbuste',1]:['herbes',.8]},rates={};
 let audio=null,calcul=false,dormir=0,finVue='';const pistes={};
 const cleSon=n=>String(CHOIX[n]()),vol=s=>ici(s)?force(s.v):0,force=v=>v>.04?1.15*Math.pow(v,1.4):0;
 const glisser=(p,v,s)=>p.setTargetAtTime(v,audio.c.currentTime,s);
@@ -948,7 +979,7 @@ document.addEventListener('visibilitychange',()=>{if(!audio)return;const m=audio
  else{let der=0;for(const p of ton.poses)if(p.t>m)p.e.stop();else der=p.t;if(ton.poses.length)ton.libre=der?der+26:ton.avant;ton.poses=[]}});
 async function preparer(){if(calcul)return;const s=SONS.filter(s=>CHOIX[s.n]&&vol(s)&&(pistes[s.n]||{}).cle!==cleSon(s.n)&&!(Date.now()-rates[s.n]<2e4))[0];if(!s)return;calcul=true;const cle=cleSon(s.n),[nom,niveau,loin]=CHOIX[s.n]();
  try{const l=await prise_(nom),{c,sortie}=audio,g=c.createGain(),n=c.createGain();n.gain.value=niveau;let tete=n;if(loin){tete=c.createBiquadFilter();tete.type='lowpass';tete.frequency.value=loin;tete.Q.value=.5;tete.connect(n)}n.connect(g);
-  const src=l.map(b=>{const e=c.createBufferSource();e.buffer=b.tampon;e.loopStart=MARGE;e.loopEnd=MARGE+b.duree;e.loop=true;e.connect(tete);e.start(0,MARGE+Math.random()*b.duree);return e});
+  const src=l.map(b=>{const e=c.createBufferSource();e.buffer=b.tampon;e.loopStart=MARGE;e.loopEnd=MARGE+b.duree;e.loop=true;e.connect(tete);e.start(0,MARGE+(s.n==='Gamelan'?0:Math.random()*b.duree));return e});
   g.gain.value=0;g.connect(sortie);const vieux=pistes[s.n];pistes[s.n]={cle,g,src};glisser(g.gain,vol(s),.9);if(vieux){glisser(vieux.g.gain,0,.9);setTimeout(()=>{vieux.src.forEach(e=>e.stop());vieux.g.disconnect()},6000)}
  }catch(e){rates[s.n]=Date.now()}calcul=false;preparer()}
 const sonne=()=>!!audio&&joue&&audio.c.state==='running'&&SONS.some(vol);
