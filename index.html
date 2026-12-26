@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kiuRQSqYyatOubkbQk1WuS+i+3tqpklTypKANv7uSEc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f7TCjhDjIGEgMd7l+SxyCPCstG3Ys8m79BGDhmmdPNM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hush v7.9</title>
+<title>Hush v7.10</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="ligne"><button id="titre" aria-expanded="false" aria-controls="corps"><img class="vg" data-vg="" alt=""><span><b></b><small></small></span></button><button id="jeu"><svg viewBox="0 0 60 60" width="60" height="60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.4" opacity=".2"/><circle id="reste" cx="30" cy="30" r="27" stroke-width="2.6" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 30 30)"/><path class="p1" d="M25.5 22.5v15M34.5 22.5v15" stroke-width="3.4"/><path class="p2" d="M26 21.5v17l13.5-8.5z" fill="currentColor" stroke-width="2.5"/></svg></button></div></section>
 <script>
 const $=i=>document.getElementById(i),S={lieu:'landes',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true};
-const VERSION = '7.9',KEY='hush.v1';
+const VERSION = '7.10',KEY='hush.v1';
 const OPT={lieu:['Lieu',{landes:'Côte landaise',lande:'Lande écossaise',bretagne:'Côte bretonne',ferret:'Cap Ferret',toscane:'Toscane',ubud:'Ubud, Bali',lac:'Lac au Canada'}],se:['Saison',{printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'}],wx:['Météo',{clair:'Clair',brume:'Brume',pluie:'Pluie',orage:'Orage',neige:'Neige',vent:'Vent',arc:'Arc-en-ciel'}],av:['Premier plan',{rive:'Végétation',eau:'Aucun'}]};
 const SD={printemps:115,ete:200,automne:298,hiver:20};
 /* Soleil de Rouen, ramené aux heures de la palette */
@@ -767,16 +767,16 @@ const grainer=x=>{x.globalCompositeOperation='overlay';x.setTransform(1,0,0,1,0,
 function mistLine(x){const g=x.createLinearGradient(0,hz-H*.012,0,hz+H*.03);g.addColorStop(0,css(P[3],0));g.addColorStop(.32,css(mix(P[3],P[1],.3),.6));g.addColorStop(1,css(P[1],0));x.fillStyle=g;x.fillRect(0,hz-H*.012,W,H*.045)}
 const hm=h=>{const m=Math.round(h*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 /* Le dosage est gardé pour tous les lieux ; ici() dit si le son a un sens dans le lieu affiché : on n'entend que ce que l'on voit */
-const ici=s=>s.n==='Vagues'?!!MERS[S.lieu]:s.n==='Feu'?S.lieu==='lac':s.n==='Grillons'?S.lieu==='toscane':s.n==='Orage'?S.wx==='orage':true;
-const SONS=[['Pluie',0,88,84],['Vagues',.6,204,62],['Vent',.3,266,148],['Feu',.6,92,204],['Orage',0,186,206],['Grillons',.4,186,58]].map(([n,v,x,y])=>({n,v,x,y,X:x,Y:y}));
+const ici=s=>s.n==='Vagues'?!!MERS[S.lieu]:s.n==='Feu'?S.lieu==='lac':s.n==='Grillons'?S.lieu==='toscane':s.n==='Orage'?S.wx==='orage':s.n==='Fontaine'?S.lieu==='ubud':true;
+const SONS=[['Pluie',0,88,84],['Vagues',.6,204,62],['Vent',.3,266,148],['Feu',.6,92,204],['Orage',0,186,206],['Grillons',.4,186,58],['Fontaine',.55,204,62]].map(([n,v,x,y])=>({n,v,x,y,X:x,Y:y}));
 /* Réglages gardés sur l'appareil, sous une clé propre à Hush : l'adresse est partagée avec d'autres applications */
 const GARDES=['lieu','hour','day','rh','rd','wx','av','mv','rf','ve'];
-/* Dosage de départ des bulles pour chaque temps, dans l'ordre de SONS (Pluie, Vagues, Vent, Feu, Orage, Grillons).
+/* Dosage de départ des bulles pour chaque temps, dans l'ordre de SONS (Pluie, Vagues, Vent, Feu, Orage, Grillons, Fontaine).
    Choisir un temps repart de ce dosage ; les bulles restent libres ensuite, et ce réglage tient jusqu'au prochain changement de temps. */
-const ACCORD={clair:[0,.6,.3,.6,0,.4],brume:[0,.45,.12,.6,0,.25],pluie:[.65,.5,.15,.45,0,0],orage:[.85,.75,.5,.4,.65,0],neige:[0,.4,.2,.6,0,0],vent:[0,.8,.75,.65,0,.15],arc:[.25,.55,.25,.55,0,.2]};
+const ACCORD={clair:[0,.6,.3,.6,0,.4,.55],brume:[0,.45,.12,.6,0,.25,.5],pluie:[.65,.5,.15,.45,0,0,.35],orage:[.85,.75,.5,.4,.65,0,.25],neige:[0,.4,.2,.6,0,0,.45],vent:[0,.8,.75,.65,0,.15,.35],arc:[.25,.55,.25,.55,0,.2,.5]};
 const accorder=()=>SONS.forEach((s,i)=>s.v=ACCORD[S.wx][i]);
 const garder=()=>{try{localStorage.setItem(KEY,JSON.stringify({...Object.fromEntries(GARDES.map(k=>[k,S[k]])),temps:S.wx,sons:SONS.map(s=>+s.v.toFixed(2))}))}catch(e){}};
-const reprendre=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['lieu','wx','av'])if(typeof o[k]==='string'&&Object.hasOwn(OPT[k][1],o[k]))S[k]=o[k];for(const[k,a,b]of[['hour',0,24],['day',1,365],['mv',0,100],['rf',0,100]])if(typeof o[k]==='number'&&o[k]>=a&&o[k]<=b)S[k]=o[k];for(const k of['rh','rd','ve'])if(typeof o[k]==='boolean')S[k]=o[k];if(o.temps!==S.wx)accorder();else if(Array.isArray(o.sons))SONS.forEach((s,i)=>{const v=o.sons[i];if(typeof v==='number'&&v>=0&&v<=1)s.v=v})}catch(e){}};
+const reprendre=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['lieu','wx','av'])if(typeof o[k]==='string'&&Object.hasOwn(OPT[k][1],o[k]))S[k]=o[k];for(const[k,a,b]of[['hour',0,24],['day',1,365],['mv',0,100],['rf',0,100]])if(typeof o[k]==='number'&&o[k]>=a&&o[k]<=b)S[k]=o[k];for(const k of['rh','rd','ve'])if(typeof o[k]==='boolean')S[k]=o[k];accorder();if(o.temps===S.wx&&Array.isArray(o.sons))SONS.forEach((s,i)=>{const v=o.sons[i];if(typeof v==='number'&&v>=0&&v<=1)s.v=v})}catch(e){}};
 /* finesse : baisse d'un cran si l'appareil reste deux fois de suite sous 42 images par seconde */
 let plaf=24e5,vues=0,somme=0,lent=0;const mesurer=de=>{if(document.hidden||calcul||S.film||!S.mv||elan<1||vite||Date.now()-peint<1500){vues=somme=0;return}somme+=de;if(++vues<90)return;lent=somme/vues>1/42?lent+1:0;vues=somme=0;if(lent>1&&plaf>12e5&&D>1){lent=0;plaf*=.75;fit()}};
 let peint=0,duree=0,prevu=0;
@@ -835,7 +835,7 @@ reglages:()=>`<div class="cur"><label for="mv">Mouvement <output id="om">${pc(S.
 function majHeure(){const t=document.createElement('template');t.innerHTML=VUES.ciel();const o=vue.querySelector('output'),a=vue.querySelector('.arc');if(!o||!a)return rendre();o.textContent=t.content.querySelector('output').textContent;a.replaceWith(t.content.querySelector('.arc'))}
 const pc=v=>v?v+' %':'aucun';
 /* bulles : la taille est le volume ; elles se poussent pour ne pas se chevaucher */
-let ech=1;const ray=s=>(27+s.v*33)*ech;
+let ech=1;const ray=s=>{const m=nomme(s).length>7?41:27;return(m+s.v*(60-m))*ech};
 function bulles(tenu){const V=SONS.filter(ici),z=vue.querySelector('.bulles'),w=z.clientWidth||320,ht=z.clientHeight||262;ech=ht<220?.8:1;V.forEach(s=>{s.X=s.x*w/320;s.Y=s.y*ht/262});for(let k=0;k<160;k++){for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j],dx=b.X-a.X||.1,dy=b.Y-a.Y||.1,d=Math.hypot(dx,dy),m=ray(a)+ray(b)+5-d;if(m>0){const u=m/d/2;a.X-=dx*u;a.Y-=dy*u;b.X+=dx*u;b.Y+=dy*u}}V.forEach(s=>{const r=ray(s);s.X=Math.max(r,Math.min(w-r,s.X));s.Y=Math.max(r,Math.min(ht-r,s.Y))})}
  vue.querySelectorAll('[data-b]').forEach(b=>{const i=+b.dataset.b,s=SONS[i];b.style.transform=`translate(${s.X.toFixed(1)}px,${s.Y.toFixed(1)}px)`;b.style.setProperty('--e',(ray(s)/60).toFixed(3));b.classList.toggle('non',s.v<=.04);b.classList.toggle('tenu',i===tenu);b.setAttribute('aria-valuenow',Math.round(s.v*100));b.setAttribute('aria-valuetext',s.v>.04?Math.round(s.v*100)+' %':'éteint')});suivreSon()}
 /* redessine l'onglet ; au clavier seulement, le bouton choisi reste choisi */
@@ -880,13 +880,13 @@ let attente=0;new ResizeObserver(()=>{clearTimeout(attente);attente=setTimeout((
    une fois lancées, elles tournent sans programme (écran verrouillé). */
 /* Lecture : une piste par bulle. sortie -> limiteur doux -> marche (pause) -> fin (minuteur) */
 /* prise, force, coupure des aigus pour une mer lointaine. Un lieu absent n'a pas de mer : ni son, ni bulle. */
-const MERS={landes:['rouleaux',1],bretagne:['rochers',1],lande:['rochers',.7,1100],ferret:['clapot',.9],lac:['clapot',.5]},MARGE=.5,DUREES={a:64,b:41};
+const MERS={landes:['rouleaux',1],bretagne:['rochers',1],lande:['rochers',.7,1100],ferret:['clapot',.9],lac:['clapot',.5]},MARGE=.5,DUREES={a:64,b:41},COURTES={fontaine:{a:37,b:23}};
 const chargerSon=async f=>{const rep=await fetch('sons/'+f+'.m4a');if(!rep.ok)throw 0;return audio.c.decodeAudioData(await rep.arrayBuffer())};
-const prise_=nom=>Promise.all(['a','b'].map(async k=>({tampon:await chargerSon(nom+'-'+k),duree:DUREES[k]})));
+const prise_=nom=>Promise.all(['a','b'].map(async k=>({tampon:await chargerSon(nom+'-'+k),duree:(COURTES[nom]||DUREES)[k]})));
 /* sur un lac, l'eau ne fait pas de vagues */
 const nomme=s=>s.n==='Vagues'&&S.lieu==='lac'?'Clapotis':s.n;
 /* pour chaque bulle, la prise qui va avec le lieu et le temps affichés */
-const CHOIX={Feu:()=>['feu',1],Pluie:()=>[S.lieu==='ubud'?'terrasse':'foret',1],Vagues:()=>MERS[S.lieu],Grillons:()=>day?['grillons',.5]:['nuit',.4],Vent:()=>plie()?['arbuste',1]:['herbes',.8]},rates={};
+const CHOIX={Feu:()=>['feu',1],Fontaine:()=>['fontaine',.7],Pluie:()=>[S.lieu==='ubud'?'terrasse':'foret',1],Vagues:()=>MERS[S.lieu],Grillons:()=>day?['grillons',.5]:['nuit',.4],Vent:()=>plie()?['arbuste',1]:['herbes',.8]},rates={};
 let audio=null,calcul=false,dormir=0,finVue='';const pistes={};
 const cleSon=n=>String(CHOIX[n]()),vol=s=>ici(s)?force(s.v):0,force=v=>v>.04?1.15*Math.pow(v,1.4):0;
 const glisser=(p,v,s)=>p.setTargetAtTime(v,audio.c.currentTime,s);
