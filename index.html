@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j7O+mdM/xotJMnWsKj/+KLGZRG9FNamhLgmkLELEpVA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2dcO9+yU1mj/2elOl3epzv4uRZB7fXO1BA43qPwO6K8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hush v5.4</title>
+<title>Hush v5.5</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -67,9 +67,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section id="galet" aria-label="Commandes"><div id="corps"><div id="dedans"><div id="onglets" role="tablist"></div><div id="vue" role="tabpanel"></div></div></div>
 <div id="ligne"><button id="titre" aria-expanded="false" aria-controls="corps"><img class="vg" data-vg="" alt=""><span><b></b><small></small></span></button><button id="jeu"><svg viewBox="0 0 60 60" width="60" height="60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-width="2.4" opacity=".2"/><circle id="reste" cx="30" cy="30" r="27" stroke-width="2.6" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 30 30)"/><path class="p1" d="M25.5 22.5v15M34.5 22.5v15" stroke-width="3.4"/><path class="p2" d="M26 21.5v17l13.5-8.5z" fill="currentColor" stroke-width="2.5"/></svg></button></div></section>
 <script>
-const $=i=>document.getElementById(i),S={lieu:'lande',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true};
-const VERSION = '5.4',KEY='hush.v1';
-const OPT={lieu:['Lieu',{lande:'Lande écossaise',bretagne:'Côte bretonne',landes:'Côte landaise',ferret:'Cap Ferret',toscane:'Toscane',ubud:'Ubud, Bali'}],se:['Saison',{printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'}],wx:['Météo',{clair:'Clair',brume:'Brume',pluie:'Pluie'}],av:['Premier plan',{rive:'Végétation',eau:'Aucun'}]};
+const $=i=>document.getElementById(i),S={lieu:'landes',hour:19,day:200,rh:true,rd:true,se:'',wx:'clair',av:'rive',film:false,mv:50,rf:35,ve:true};
+const VERSION = '5.5',KEY='hush.v1';
+const OPT={lieu:['Lieu',{landes:'Côte landaise',lande:'Lande écossaise',bretagne:'Côte bretonne',ferret:'Cap Ferret',toscane:'Toscane',ubud:'Ubud, Bali'}],se:['Saison',{printemps:'Printemps',ete:'Été',automne:'Automne',hiver:'Hiver'}],wx:['Météo',{clair:'Clair',brume:'Brume',pluie:'Pluie'}],av:['Premier plan',{rive:'Végétation',eau:'Aucun'}]};
 const SD={printemps:115,ete:200,automne:298,hiver:20};
 /* Soleil de Rouen, ramené aux heures de la palette */
 const sun=d=>{const R=Math.PI/180,B=2*Math.PI*(d-81)/364,dec=-23.44*Math.cos(2*Math.PI*(d+10)/365),eot=(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60,la=49.44*R,H=Math.acos((Math.sin(-.833*R)-Math.sin(la)*Math.sin(dec*R))/(Math.cos(la)*Math.cos(dec*R)))/R/15,n=12-1.1/15-eot+(d>88&&d<299?2:1);return{up:n-H,noon:n,down:n+H,alt:Math.sin((90-49.44+dec)*R)/Math.sin(64*R)}};
